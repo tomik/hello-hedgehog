@@ -1,59 +1,54 @@
-# Język
+# Język Cards
 
-Learn French (the target language) using English (the source language). The browser shows one illustrated word or short phrase at a time.
+Język is a browser game for learning vocabulary. You see one flashcard at a time. Each card represents a word or short phrase.
 
-## Run locally
+## Languages
 
-Use Node.js 24 from the repository root. No package installation is needed. Run `node cards.mjs serve` and open [the game](http://127.0.0.1:3000). Stop it with Ctrl+C. Set PORT to use another port. A fresh clone starts empty because all card content is private.
+- **Target language** is the language you want to learn. In this version it is French.
+- **Source language** is the language you already know. In this version it is English.
 
-On a Mac with the ChatGPT desktop app, if node is missing from your terminal, you can use `"/Applications/ChatGPT.app/Contents/Resources/node" cards.mjs serve` when that executable is installed.
+## What each card contains
 
-## Play
+- **Word or phrase** in the target language.
+- **Image** that illustrates its meaning.
+- **Translation** in the source language.
+- **Examples and explanation** with one to three complete, meaningful sentences, their translations and a note about usage.
+- **Pronunciation** of the word or phrase.
+- **Example audio** for each sentence in the target language.
 
-Browse shows the illustration, French term, English meaning, translated examples and a usage note. The term plays automatically when permitted. Press the speaker button if the browser blocks it. Each example has its own replay button. Navigate with Previous and Next card or the arrow keys outside the typing field and difficulty menu. The deck wraps around.
+## 1. Browsing
 
-Practice always shows the illustration and English meaning. Choose a level and type the French answer.
+The full card appears and the game plays the word or phrase aloud. Use the speaker beside the word to hear it again. Each example has its own speaker button. If the browser blocks automatic playback, press the speaker button to start it.
 
-| Level | Help before completion |
-| --- | --- |
-| Beginner | Hear the answer and copy it. Correct letters turn green. |
-| Lower intermediate | Hear the answer. Each correct letter removes one matching tile from the shuffled letters. Type spaces too. |
-| Intermediate | Hear the answer without seeing the letters. |
-| Advanced | Recall the answer from the picture and meaning alone. |
+Use **Previous** and **Next card** to move through the deck. After the last card, the deck starts again.
 
-Type into the purple outlined box. Beginner shows faint letter hints. Press space for ␣. Correct letters appear in green. Incorrect letters are discarded immediately, so retry without pressing Backspace. Backspace removes the last accepted letter. Spaces and punctuation count in both accent modes.
+## 2. Practicing
 
-Use the accent menu at any difficulty. **Strict accents** (default) requires the correct diacritics. **Simple** also accepts plain letters such as e for é or c for ç. A different accent still counts as a mistake. The green letters and shuffled tiles always use the original French spelling. Changing modes preserves accepted letters in their French spelling. The browser remembers the setting when local storage is available.
+The goal is to recall and type the word or phrase. Speaking practice is planned for a later version.
 
-Capitalization and straight versus curly apostrophes are flexible. A correct answer reveals the full card and plays the term. Press Enter on the focused Next card button to continue. Navigation can skip a card. Position and results are not saved.
+### Rules for all levels
 
-## Add cards
+- Every card starts with its image and translation. The difficulty level determines which other clues you get.
+- Each character has a box. The purple outline marks the next box. A correct character appears in green and the outline moves forward.
+- An incorrect character never appears. The current box stays highlighted so you can try again immediately. Backspace removes the last accepted character.
+- Type spaces where you see ␣. Punctuation counts. Uppercase and lowercase letters match, and either a straight or curly apostrophe works.
+- When you finish the word or phrase, the game shows the full card as in Browse and plays its pronunciation. Press Enter to continue. You can also skip a card using the navigation buttons.
 
-1. Run `node cards.mjs add "PHRASE ONE" "PHRASE TWO"` with the actual French text in quotes. Run `node cards.mjs pending` to see which entries need preparation. Adding an existing phrase preserves its content.
-2. Ask the project agent to prepare the pending cards or create data/deck.json yourself. The CLI queues text and imports prepared material. It does not generate translations or media automatically.
-3. Run `node cards.mjs import data/deck.json` and reload the page. Import updates matching words and keeps unrelated cards. Only complete cards appear.
+### Difficulty levels
 
-Use a JSON array with this structure. Replace the placeholders and supply local media paths relative to the project root.
+**Beginner** — You hear the pronunciation and see the word or phrase in faint letters inside the boxes. As you type, each correct letter turns green.
 
-```json
-[
-  {
-    "word": "FRENCH TERM",
-    "translation": "ENGLISH MEANING",
-    "image": "data/image.jpg",
-    "audio": "data/term.mp3",
-    "note": "USAGE NOTE",
-    "examples": [
-      {"fr": "FRENCH SENTENCE", "en": "ENGLISH SENTENCE", "audio": "data/example.mp3"}
-    ]
-  }
-]
-```
+**Lower intermediate** — You hear the pronunciation and see the letters shuffled into tiles. Each correct letter removes one matching tile. If a letter occurs twice, you use one tile each time.
 
-Include one to three examples. Images may be PNG, JPEG, WebP or SVG. Audio may be MP3, M4A or WAV. Omit an audio field to request French browser speech. Voice availability and quality vary. Use reviewed recordings for reliable pronunciation.
+**Intermediate** — You hear the pronunciation. The boxes give you the length and spacing of the answer, with no letter hints.
 
-## Storage
+**Advanced** — You recall the word or phrase from the image and translation. The boxes show the length and spacing. You hear the pronunciation only after completing the answer.
 
-SQLite stores pending phrases, completed cards and copies of their media in data/cards.sqlite. Set CARDS_DIR to select a different database directory for all commands. Keep source media and imports under data/ or outside Git. Stop the server before copying the database for backup. GitHub does not back up this data.
+### Accents
 
-The server listens on the local machine and loads the entire deck into the browser. For larger decks, serve media on demand. For shared accounts and synchronization, migrate to a hosted database such as PostgreSQL, separate users’ progress from card content and put media in private object storage.
+You can switch between two spelling modes at any difficulty.
+
+- **Strict accents** is the default. Type every accent exactly as it appears in French.
+- **Simple** also accepts the plain letter. For example, typing e for é fills the box with é. A different accent, such as è, still counts as a mistake.
+
+The boxes and shuffled tiles always use the original French spelling. The browser remembers your accent setting when local storage is available.

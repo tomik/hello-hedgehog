@@ -156,7 +156,7 @@ try{
     $('#message').hidden=true
     $('#deck').hidden=false
     show()
-  } else $('#message').textContent='No cards yet. Import a deck with node cards.mjs import data/deck.json and reload. See docs/game.md.'
+  } else $('#message').textContent='No cards yet. Import a deck with node cards.mjs import data/deck.json and reload. See docs/technical.md.'
 }catch(error){
   $('#message').hidden=false
   $('#message').textContent='Could not load cards. Check the local server and reload.'

@@ -21,7 +21,7 @@ function prepare(card) {
   if (![word, translation, image, note].every(valid) || !Array.isArray(examples)
       || examples.length < 1 || examples.length > 3
       || !examples.every(e=>valid(e?.fr) && valid(e.en))) {
-    throw Error('Check card fields in docs/game.md for ' + word)
+    throw Error('Check card fields in docs/technical.md for ' + word)
   }
   card.word = word.trim().normalize()
   card.image = media(image,{'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'})
