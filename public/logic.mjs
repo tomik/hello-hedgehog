@@ -1,10 +1,15 @@
 const split = new Intl.Segmenter('fr',{granularity:'grapheme'})
 export const letters = text => Array.from(split.segment(text.normalize()), part=>part.segment)
-export function check(word, input) {
+export function check(word, input, mode='strict') {
   const target = letters(word)
   const typed = letters(input.replaceAll('’',"'").toLowerCase())
   let count = 0
-  while (count < target.length && target[count].toLowerCase().replaceAll('’',"'") === typed[count]) count++
+  while (count < target.length && count < typed.length) {
+    const expected = target[count].toLowerCase().replaceAll('’',"'")
+    const plain = mode === 'simple' ? expected.normalize('NFD').replace(/\p{M}/gu,'') : expected
+    if (typed[count] !== expected && typed[count] !== plain) break
+    count++
+  }
   const error = typed.length > count
   return {count,error,done:!error && count === target.length}
 }

@@ -1,6 +1,10 @@
 import {letters,check,remaining,shuffle} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
-const answer = $('#answer'), level = $('select'), heading = $('h1')
+const answer = $('#answer'), level = $('#level'), heading = $('h1')
+const accents = $('#accents')
+try {
+  if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
+} catch { /* Storage may be disabled. Keep the default for this session. */ }
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
 function stop(){
   generation++
@@ -62,7 +66,7 @@ function reveal(){
 }
 function update(){
   const word=deck[index].word
-  const {count,error,done}=check(word,answer.value)
+  const {count,error,done}=check(word,answer.value,accents.value)
   if(done){
     solved=true
     reveal()
@@ -81,7 +85,7 @@ function show(){
   const card=deck[index]
   $('#browse').setAttribute('aria-pressed',!practice)
   $('#practice').setAttribute('aria-pressed',practice)
-  level.hidden=!practice
+  $('#settings').hidden=!practice
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
   $('progress').max=deck.length
   $('progress').value=index+1
@@ -109,12 +113,19 @@ function move(step){
 answer.oninput=e=>{if(!e.isComposing) update()}
 answer.oncompositionend=()=>{if(!solved) update()}
 level.onchange=show
+accents.onchange=()=>{
+  try { localStorage.setItem('accentMode',accents.value) } catch { /* Session only */ }
+  if(practice && !solved){
+    update()
+    if(!solved) answer.focus()
+  }
+}
 $('#browse').onclick=()=>{practice=false;show()}
 $('#practice').onclick=()=>{practice=true;show()}
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
-  if(!deck?.length || e.target===level || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
+  if(!deck?.length || e.target===accents || e.target===level || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
   if(e.key==='ArrowRight') move(1)
   if(e.key==='ArrowLeft') move(-1)
 }

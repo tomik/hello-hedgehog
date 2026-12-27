@@ -20,3 +20,19 @@ test('shuffled letters retain duplicates and exclude spaces',()=>{
   assert.deepEqual(remaining(pool,letters('a ')).sort(),['a','b'])
   assert.equal(pool.length,3)
 })
+test('simple accepts plain letters or correct accents, strict requires accents',()=>{
+  const target='àâçéèêëîïôùûüÿ'
+  const plain='aaceeeeiiouuuy'
+  assert.equal(check(target,plain,'strict').done,false)
+  assert.equal(check(target,plain.toUpperCase(),'simple').done,true)
+  assert.equal(check(target,target,'simple').done,true)
+  assert.equal(check('é','è','simple').done,false)
+  assert.equal(check('ç x','cx','simple').done,false)
+})
+test('simple counts original accented tiles and reports the first error',()=>{
+  const word='ééx'
+  const result=check(word,'ez','simple')
+  assert.deepEqual(result,{count:1,error:true,done:false})
+  assert.deepEqual(remaining(letters(word),letters(word).slice(0,result.count)),['é','x'])
+  assert.equal(check(word,'eéx','simple').done,true)
+})

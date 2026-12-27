@@ -26,6 +26,12 @@ progress{flex:1;min-width:20px;height:7px;border:0;border-radius:6px;overflow:hi
 progress::-webkit-progress-bar{background:#e5e4f2}
 progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
 select{padding:9px}
+#settings{display:flex;gap:8px}
+@media(max-width:760px){
+  .strip{flex-wrap:wrap}
+  #settings{width:100%;display:grid;grid-template-columns:1.2fr 1fr}
+  #settings select{min-width:0;font-size:14px;padding:9px 5px}
+}
 article{border-radius:26px;background:white;box-shadow:0 10px 36px #2723550c,0 1px 4px #27235512;display:grid;grid-template-columns:45% 55%;overflow:hidden;min-height:480px}
 img{width:100%;height:100%;min-height:0;object-fit:cover}
 .content{align-self:center;padding:clamp(24px,4vw,48px);overflow-wrap:anywhere}
