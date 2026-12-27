@@ -65,20 +65,34 @@ function reveal(){
   play(card)
 }
 function update(){
+  if(solved || !practice) return
   const word=deck[index].word
   const {count,error,done}=check(word,answer.value,accents.value)
-  if(done){
+  const chars=letters(word)
+  const prefix=chars.slice(0,count)
+  // Keep only accepted graphemes, including the original French accents.
+  answer.value=prefix.join('')
+  if(done || count===chars.length){
     solved=true
     reveal()
     return
   }
-  const chars=letters(word)
-  const prefix=chars.slice(0,count)
-  const correct=element('span',prefix.join(''))
-  correct.className='correct'
-  heading.replaceChildren(correct,level.selectedIndex===0 ? chars.slice(count).join('') : count ? '' : '…')
+  heading.replaceChildren()
+  const boxes=$('#boxes')
+  boxes.replaceChildren()
+  let group
+  chars.forEach((char,i)=>{
+    if(!group || char===' ' || chars[i-1]===' '){
+      group=element('span','')
+      boxes.append(group)
+    }
+    const hint=i<count || level.selectedIndex===0
+    const box=element('span',char===' ' ? '␣' : hint ? char : '')
+    box.className=i<count ? 'filled' : i===count ? 'current' : ''
+    group.append(box)
+  })
   $('#tiles').replaceChildren(...(level.selectedIndex===1 ? remaining(pool,prefix).map(letter=>element('span',letter)) : []))
-  $('#feedback').textContent=error ? 'Check character '+(count+1)+' and try again.' : ''
+  $('#feedback').textContent=error ? 'Try again.' : chars[count]===' ' ? 'Press space' : ''
 }
 function show(){
   stop()
@@ -91,7 +105,10 @@ function show(){
   $('progress').value=index+1
   $('img').src=card.image
   $('#meaning').textContent=card.translation
-  $('#listen').onclick=()=>play(card)
+  $('#listen').onclick=()=>{
+    play(card)
+    if(practice && !solved) answer.focus()
+  }
   $('#hint').className=''
   $('#hint').textContent=practice?'Type to reveal the answer':'Use ← and → to switch cards'
   solved=false
@@ -109,6 +126,10 @@ function show(){
 function move(step){
   index=(index+step+deck.length)%deck.length
   show()
+}
+answer.onclick=answer.onselect=()=>answer.setSelectionRange(answer.value.length,answer.value.length)
+answer.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) e.preventDefault()
 }
 answer.oninput=e=>{if(!e.isComposing) update()}
 answer.oncompositionend=()=>{if(!solved) update()}

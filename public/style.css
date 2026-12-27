@@ -77,3 +77,14 @@ footer button{padding:12px}
   img{object-position:center 73%}
   nav{order:3}
 }
+.entry{position:relative;margin:12px 0}
+#answer{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:text}
+#boxes,#boxes>span{display:flex;flex-wrap:wrap;gap:5px;max-width:100%}
+#boxes>span>span{display:grid;place-items:center;width:32px;height:44px;border:1px solid #d6d6e5;border-radius:8px;color:#9798ad;background:#fafafe;font-size:22px;font-weight:600}
+#boxes .filled{background:#e5f7ef;border-color:#96d6ba;color:var(--green)}
+#boxes .current{border:2px solid var(--accent);background:#eeeaff;color:#8176c4;box-shadow:0 0 0 3px #5948d924}
+.entry:focus-within .current{border-bottom-width:5px}
+h1.typing{display:none}
+@media(max-width:500px){
+  #boxes>span>span{width:26px;height:38px;font-size:19px}
+}

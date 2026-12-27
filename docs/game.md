@@ -21,9 +21,9 @@ Practice always shows the illustration and English meaning. Choose a level and t
 | Intermediate | Hear the answer without seeing the letters. |
 | Advanced | Recall the answer from the picture and meaning alone. |
 
-The correct prefix appears in green. Fix the first indicated mistake to advance. Spaces and punctuation count in both accent modes.
+Type into the purple outlined box. Beginner shows faint letter hints. Press space for ␣. Correct letters appear in green. Incorrect letters are discarded immediately, so retry without pressing Backspace. Backspace removes the last accepted letter. Spaces and punctuation count in both accent modes.
 
-Use the accent menu at any difficulty. **Strict accents** (default) requires the correct diacritics. **Simple** also accepts plain letters such as e for é or c for ç. A different accent still counts as a mistake. The green letters and shuffled tiles always use the original French spelling. Changing the setting rechecks your current entry immediately. The browser remembers the setting when local storage is available.
+Use the accent menu at any difficulty. **Strict accents** (default) requires the correct diacritics. **Simple** also accepts plain letters such as e for é or c for ç. A different accent still counts as a mistake. The green letters and shuffled tiles always use the original French spelling. Changing modes preserves accepted letters in their French spelling. The browser remembers the setting when local storage is available.
 
 Capitalization and straight versus curly apostrophes are flexible. A correct answer reveals the full card and plays the term. Press Enter on the focused Next card button to continue. Navigation can skip a card. Position and results are not saved.
 
