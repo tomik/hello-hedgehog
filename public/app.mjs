@@ -1,0 +1,132 @@
+import {letters,check,remaining,shuffle} from './logic.mjs'
+const $ = selector=>document.querySelector(selector)
+const answer = $('#answer'), level = $('select'), heading = $('h1')
+let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
+function stop(){
+  generation++
+  audio?.pause()
+  window.speechSynthesis?.cancel()
+  $('#notice').textContent=''
+}
+function play(item){
+  stop()
+  const id=generation
+  function fail(event){
+    if(id===generation) $('#notice').textContent=event?.name==='NotAllowedError' || event?.error==='not-allowed' ? 'Press the speaker button to start audio.' : 'Playback failed. Check your audio or French voice settings.'
+  }
+  if(item.audio){
+    audio=new Audio(item.audio)
+    audio.play().catch(fail)
+  } else if(window.speechSynthesis){
+    const speech=new SpeechSynthesisUtterance(item.fr ?? item.word)
+    speech.lang='fr-FR'
+    speech.rate=.9
+    speech.onerror=fail
+    speechSynthesis.speak(speech)
+  } else fail()
+}
+function element(tag,text){
+  const node=document.createElement(tag)
+  node.textContent=text
+  return node
+}
+function reveal(){
+  const card=deck[index]
+  heading.className=''
+  heading.textContent=card.word
+  $('#listen').hidden=false
+  $('#exercise').hidden=true
+  $('#details').hidden=false
+  $('#examples').replaceChildren()
+  for (const example of card.examples){
+    const row=element('div','')
+    row.className='example'
+    const line=element('div','')
+    const french=element('span',example.fr)
+    french.lang='fr'
+    line.append(french,element('small',example.en))
+    const button=$('#listen').cloneNode(true)
+    button.removeAttribute('id')
+    button.setAttribute('aria-label','Play example '+example.fr)
+    button.onclick=()=>play(example)
+    row.append(line,button)
+    $('#examples').append(row)
+  }
+  $('aside span').textContent=card.note
+  if(practice){
+    $('#hint').textContent='✓ Correct! Press Enter to continue'
+    $('#hint').className='success'
+    $('#next').focus({preventScroll:true})
+  }
+  play(card)
+}
+function update(){
+  const word=deck[index].word
+  const {count,error,done}=check(word,answer.value)
+  if(done){
+    solved=true
+    reveal()
+    return
+  }
+  const chars=letters(word)
+  const prefix=chars.slice(0,count)
+  const correct=element('span',prefix.join(''))
+  correct.className='correct'
+  heading.replaceChildren(correct,level.selectedIndex===0 ? chars.slice(count).join('') : count ? '' : '…')
+  $('#tiles').replaceChildren(...(level.selectedIndex===1 ? remaining(pool,prefix).map(letter=>element('span',letter)) : []))
+  $('#feedback').textContent=error ? 'Check character '+(count+1)+' and try again.' : ''
+}
+function show(){
+  stop()
+  const card=deck[index]
+  $('#browse').setAttribute('aria-pressed',!practice)
+  $('#practice').setAttribute('aria-pressed',practice)
+  level.hidden=!practice
+  $('#counter').textContent='Card '+(index+1)+' of '+deck.length
+  $('progress').max=deck.length
+  $('progress').value=index+1
+  $('img').src=card.image
+  $('#meaning').textContent=card.translation
+  $('#listen').onclick=()=>play(card)
+  $('#hint').className=''
+  $('#hint').textContent=practice?'Type to reveal the answer':'Use ← and → to switch cards'
+  solved=false
+  if(!practice) return reveal()
+  pool=shuffle(card.word)
+  heading.className='typing'
+  $('#details').hidden=true
+  $('#exercise').hidden=false
+  $('#listen').hidden=level.selectedIndex===3
+  answer.value=''
+  update()
+  answer.focus()
+  if(level.selectedIndex!==3) play(card)
+}
+function move(step){
+  index=(index+step+deck.length)%deck.length
+  show()
+}
+answer.oninput=e=>{if(!e.isComposing) update()}
+answer.oncompositionend=()=>{if(!solved) update()}
+level.onchange=show
+$('#browse').onclick=()=>{practice=false;show()}
+$('#practice').onclick=()=>{practice=true;show()}
+$('#prev').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+document.onkeydown=e=>{
+  if(!deck?.length || e.target===level || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
+  if(e.key==='ArrowRight') move(1)
+  if(e.key==='ArrowLeft') move(-1)
+}
+try{
+  deck=await (await fetch('/cards')).json()
+  if(deck.length){
+    $('#message').hidden=true
+    $('#deck').hidden=false
+    show()
+  } else $('#message').textContent='No cards yet. Import a deck with node cards.mjs import data/deck.json and reload. See docs/game.md.'
+}catch(error){
+  $('#message').hidden=false
+  $('#message').textContent='Could not load cards. Check the local server and reload.'
+  console.error(error)
+}
