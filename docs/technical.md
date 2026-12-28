@@ -1,8 +1,15 @@
-# Język technical reference
+# Hello Hedgehog technical reference
 
 The Node.js server and the command-line tools share a local SQLite database. See [Game description](game.md) for the flashcards and practice rules.
 
 ## Run locally
+
+Clone [tomik/hello-hedgehog](https://github.com/tomik/hello-hedgehog) if you need a new checkout.
+
+```sh
+git clone https://github.com/tomik/hello-hedgehog.git
+cd hello-hedgehog
+```
 
 Use Node.js 24 from the repository root. No package installation is needed. Run `node cards.mjs serve` and open [the game](http://127.0.0.1:3000). Stop it with Ctrl+C. Set PORT to use another port. A fresh clone starts empty because all card content is private.
 

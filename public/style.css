@@ -62,7 +62,7 @@ h1{white-space:pre-wrap}
 h1.typing{color:black}
 @media(max-width:760px){
 header{height:auto;flex-wrap:wrap;padding:16px 5%}
-nav{position:static;transform:none;width:100%;margin-top:8px}
+nav{width:100%;margin-top:8px}
 nav button{flex:1;padding:9px}
 article{display:flex;flex-direction:column;border-radius:18px;min-height:0}
 img{height:clamp(180px,55vw,300px)}
@@ -72,6 +72,10 @@ main{margin-top:14px}
 footer{flex-wrap:wrap;margin-top:16px}
 #hint{order:3;width:100%}
 footer button{padding:12px}
+}
+@media(max-width:960px){
+  .brand{font-size:21px;letter-spacing:-.8px}
+  nav{position:static;transform:none}
 }
 @media(max-width:760px){
   img{object-position:center 73%}

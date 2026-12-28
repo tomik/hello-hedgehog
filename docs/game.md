@@ -1,6 +1,6 @@
-# Język Cards
+# Hello Hedgehog
 
-Język is a browser game for learning vocabulary. You see one flashcard at a time. Each card represents a word or short phrase.
+Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard at a time. Each card represents a word or short phrase.
 
 ## Languages
 

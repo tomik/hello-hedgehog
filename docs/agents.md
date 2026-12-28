@@ -1,4 +1,4 @@
-# Working on Język
+# Working on Hello Hedgehog
 
 - Read this file, game.md and technical.md before changing the game.
 - Start each new feature on its own Git branch from the latest agreed baseline. Keep testing and refinements there. Never push or merge into master or another integration branch until the owner explicitly agrees after testing.
