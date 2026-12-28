@@ -32,7 +32,7 @@ function reset() {
   if (take.src) URL.revokeObjectURL(take.src)
   take.removeAttribute('src')
   take.hidden = true
-  byId('score').textContent = byId('heard').textContent = '—'
+  byId('original').textContent = byId('score').textContent = byId('heard').textContent = '—'
   byId('missing').hidden = true
   bar.width = 1200
   bar.onclick = null
@@ -85,7 +85,8 @@ byId('listen').onclick = async ()=>{
 }
 take.onplay = ()=>reference.pause()
 
-function display({score,alignment}, duration) {
+function display({score,original,alignment}, duration) {
+  byId('original').textContent = original + '%'
   byId('score').textContent = score + '%'
   byId('expected').textContent = alignment.map(e=>e.target).filter(Boolean).join(' ')
   const timed = alignment.filter(e=>e.phone)
@@ -93,16 +94,20 @@ function display({score,alignment}, duration) {
   const missing = alignment.filter(e=>e.status==='missing').map(e=>e.target)
   byId('missing').hidden = !missing.length
   byId('missing').textContent = 'Sounds not detected: ' + missing.join(' ')
-  const colors = {match:'#21a478', different:'#d95c50', extra:'#ecaa36'}
+  function color(credit) {
+    const red = [217,92,80], green = [33,164,120]
+    const rgb = red.map((channel,i)=>Math.round(channel+(green[i]-channel)*credit))
+    return 'rgb('+rgb.join(',')+')'
+  }
   const ctx = bar.getContext('2d')
   // CTC peaks are estimates. Leave long pauses and leading silence uncolored.
   const gradient = ctx.createLinearGradient(0,0,bar.width,0)
   const neutral = '#e6e7ef'
   const stop = (time,color)=>gradient.addColorStop(Math.max(0,Math.min(time/duration,1)),color)
   stop(0,neutral)
-  timed.forEach(({time,status},i)=>{
+  timed.forEach(({time,status,credit},i)=>{
     if (!i || time-timed[i-1].time > .34) stop(time-.15,neutral)
-    stop(time,colors[status])
+    stop(time,status==='extra' ? '#ecaa36' : color(credit))
     if (i===timed.length-1 || timed[i+1].time-time > .34) stop(time+.15,neutral)
   })
   stop(duration,neutral)

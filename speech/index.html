@@ -24,12 +24,13 @@
 <audio id="take" controls hidden></audio>
 </section>
 <section>
-<div class="summary"><h2>Sound match</h2><strong id="score">—</strong></div>
-<canvas id="bar" height="80" aria-label="Sound matches along the recording. Click to play from that point."></canvas>
-<div class="legend"><span>Match</span><span>Different</span><span>Extra</span><span>Unscored</span></div>
+<div class="summary"><h2>Combined match</h2><strong id="score">—</strong></div>
+<div class="summary"><span>Original · exact sounds</span><b id="original">—</b></div>
+<canvas id="bar" height="80" aria-label="Combined matches along the recording. Click to play from that point."></canvas>
+<div class="legend"><span>Close</span><span>Different</span><span>Extra</span><span>Unscored</span></div>
 <div class="line"><b>Expected</b><div id="expected">—</div></div>
 <div class="line"><b>Detected</b><div id="heard">—</div></div>
 <p id="missing" hidden></p>
-<p>The score compares sequences of sounds. Accents and recognition errors can lower it. Shading follows approximate sound times. Select a point on the bar to replay from there.</p>
+<p>The combined score gives partial credit for similar sounds and likely alternatives. Accents and recognition errors can lower it. Shading follows approximate sound times. Select a point on the bar to replay from there.</p>
 </section>
 </main></html>

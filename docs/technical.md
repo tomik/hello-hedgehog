@@ -67,6 +67,11 @@ Setup installs Python dependencies and downloads the [multilingual Wav2Vec2 chec
 
 The browser decodes a recording to mono 16 kHz PCM and sends it to the loopback server. The server processes it in memory. The browser keeps the latest clip for playback until the user replaces it, changes the prompt or leaves. No remote speech service is involved.
 
-The recognizer decodes sounds without seeing the prompt. After collapsing repeating CTC labels and removing blanks, the lab aligns the detected events with the expected sounds using edit distance. Each insertion, deletion and substitution costs one. The score is 100 times one minus the distance divided by the longer sequence length. The bar interpolates colors between estimated detection times. These times are approximate and the colors represent alignment categories. Validate the results against human judgments across speakers and languages before setting thresholds.
+The recognizer decodes speech without seeing the prompt. After collapsing repeating CTC labels and removing blanks, the lab aligns the detected events with the expected sounds twice. Each insertion and deletion costs one. Both scores use 100 × (1 − total edit cost / longer sequence length).
 
-Run `python3 -m unittest discover -s speech` for alignment tests. Compare recordings of the intended phrase with omitted sounds, unrelated speech, silence and multiple accents. Keep test audio under `data/`.
+- **Original** charges one for a substitution.
+- **Combined** charges one minus the probability-weighted similarity to the expected sound. For each detected sound, the engine averages the per-frame softmax over sound labels in that CTC run, excluding special tokens. Exact IPA matches receive full similarity. Distinct sounds in the same syllabicity class receive 0.75 raised to the number of differing PanPhon features, with a minimum exponent of one. Other pairs, including unknown unequal symbols, receive zero. The decay is an experimental choice. These model probabilities are uncalibrated.
+
+The bar interpolates partial credit between approximate detection times. Validate results across speakers and languages before setting thresholds. Rerun setup when upgrading the original lab to install the PanPhon 0.22.2 IPA table. Only its CSV data is used.
+
+Run `data/speech-env/bin/python -m unittest discover -s speech` for alignment and scoring tests. Compare recordings of the intended phrase with omitted sounds, unrelated speech, silence and multiple accents. Keep test audio under `data/`.

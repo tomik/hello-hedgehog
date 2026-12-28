@@ -4,6 +4,8 @@ cd "$(dirname "$0")/.."
 python3 -m venv data/speech-env
 data/speech-env/bin/python -m pip install -U pip
 data/speech-env/bin/python -m pip install -r speech/requirements.txt
+# Use only the IPA data table.
+data/speech-env/bin/python -m pip install --no-deps panphon==0.22.2
 model=data/speech-model
 mkdir -p "$model"
 base=https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4

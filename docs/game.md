@@ -59,6 +59,8 @@ The answer and shuffled boxes always use the original French spelling. The brows
 
 The [local lab](http://127.0.0.1:3001/) runs separately from the deck. Pick a French card or enter a short phrase in the selected language. Listen to the reference, then press **Record** and **Stop** or choose an audio clip. Replay your attempt to compare it with the reference.
 
-The colored bar follows the recording. Green marks matching sounds, red marks differences, amber marks extra sounds and gray marks unscored time. Select a point to play from there. Missing sounds appear below the comparison because they have no recorded time.
+Each attempt gets two scores. **Original** counts exact sound matches. **Combined** also considers alternative sounds the model found likely and gives partial credit for phonetically similar sounds. It can score lower when the model is uncertain about a correct sound.
 
-The percentage measures agreement between two sound sequences. A legitimate accent, a poor recording or a recognition error can lower it. Use it to compare attempts while testing. The lab has no pass threshold and awards no card completions.
+The colored bar follows the combined score through the recording. Green marks close matches, red marks differences, amber marks extra sounds and gray marks unscored time. Select a point to play from there. Missing sounds appear below the comparison because they have no recorded time.
+
+A legitimate accent, a poor recording or a recognition error can affect both scores. Use it to compare attempts while testing. The lab has no pass threshold and awards no card completions.
