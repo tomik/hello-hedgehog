@@ -40,7 +40,7 @@ The goal is to recall and type the word or phrase. Speaking practice is planned 
 
 **Beginner** — You hear the pronunciation and see the word or phrase in faint letters inside the boxes. As you type, each correct letter turns green.
 
-**Lower intermediate** — You hear the pronunciation and see a row of boxes above the answer. Each word’s letters are shuffled separately. Spaces stay in place and appear as ␣ in both rows. Typing a correct letter clears one matching box in the current word. Backspace restores it.
+**Lower intermediate** — You hear the pronunciation and see a row of boxes above the answer. The game shuffles each group of letters between spaces and hyphens separately. Spaces (␣) and hyphens stay visible in both rows. Type them when their boxes are highlighted. Typing a correct letter clears one matching box in the current group. Backspace restores it.
 
 **Intermediate** — You hear the pronunciation. The boxes give you the length and spacing of the answer, with no letter hints.
 

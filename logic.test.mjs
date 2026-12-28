@@ -17,6 +17,12 @@ test('shuffle keeps spaces and shuffles each word separately',()=>{
   assert.equal(shuffle('ab  c dé').join(''),'ba  c éd')
   assert.deepEqual(shuffle('x'),['x'])
 })
+test('hyphens separate shuffled groups and stay visible after typing',()=>{
+  const pool=shuffle('ab-ba cd')
+  assert.equal(pool.join(''),'ba-ab dc')
+  assert.deepEqual(remaining(pool,letters('ab-b')),['','','-','a','',' ','d','c'])
+  assert.equal(shuffle('ab‐cd‑ef').join(''),'ba‐dc‑fe')
+})
 test('using repeated letters leaves gaps in the same word and supports backspace',()=>{
   const pool=letters('aba ba')
   assert.deepEqual(remaining(pool,letters('aab a')),['','','',' ','b',''])

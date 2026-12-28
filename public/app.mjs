@@ -1,4 +1,4 @@
-import {letters,check,remaining,shuffle,shuffleInPlace} from './logic.mjs'
+import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), level = $('#level'), heading = $('h1')
 const accents = $('#accents')
@@ -72,7 +72,8 @@ function renderBoxes(row,chars,count){
       group=element('span','')
       row.append(group)
     }
-    const showLetter = count===undefined || i<count || level.selectedIndex===0
+    const showLetter = count===undefined || i<count || level.selectedIndex===0 ||
+      (level.selectedIndex===1 && isSeparator(char))
     const box=element('span',char===' ' ? '␣' : showLetter ? char : '')
     if(i<count) box.className='filled'
     if(i===count) box.className='current'

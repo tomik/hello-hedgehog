@@ -19,8 +19,10 @@ export function shuffleInPlace(items) {
     ;[items[i],items[j]]=[items[j],items[i]]
   }
 }
+const separator = /([ ‐‑-])/
+export const isSeparator = char => separator.test(char)
 export function shuffle(phrase) {
-  return phrase.split(/( )/).flatMap(word=>{
+  return phrase.split(separator).flatMap(word=>{
     const items = letters(word)
     shuffleInPlace(items)
     if(items.length > 1 && items.join('') === word.normalize()) {
@@ -34,7 +36,7 @@ export function remaining(pool,prefix) {
   const result = pool.slice()
   let wordStart = 0
   prefix.forEach((letter,position)=>{
-    if(letter === ' ') {
+    if(isSeparator(letter)) {
       wordStart = position + 1
       return
     }
