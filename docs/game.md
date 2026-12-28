@@ -40,7 +40,7 @@ The goal is to recall and type the word or phrase. Speaking practice is planned 
 
 **Beginner** — You hear the pronunciation and see the word or phrase in faint letters inside the boxes. As you type, each correct letter turns green.
 
-**Lower intermediate** — You hear the pronunciation and see the letters shuffled into tiles. Each correct letter removes one matching tile. If a letter occurs twice, you use one tile each time.
+**Lower intermediate** — You hear the pronunciation and see a row of boxes above the answer. Each word’s letters are shuffled separately. Spaces stay in place and appear as ␣ in both rows. Typing a correct letter clears one matching box in the current word. Backspace restores it.
 
 **Intermediate** — You hear the pronunciation. The boxes give you the length and spacing of the answer, with no letter hints.
 
@@ -53,4 +53,4 @@ You can switch between two spelling modes at any difficulty.
 - **Strict accents** is the default. Type every accent exactly as it appears in French.
 - **Simple** also accepts the plain letter. For example, typing e for é fills the box with é. A different accent, such as è, still counts as a mistake.
 
-The boxes and shuffled tiles always use the original French spelling. The browser remembers your accent setting when local storage is available.
+The answer and shuffled boxes always use the original French spelling. The browser remembers your accent setting when local storage is available.

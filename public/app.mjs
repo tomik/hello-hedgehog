@@ -64,6 +64,21 @@ function reveal(){
   }
   play(card)
 }
+function renderBoxes(row,chars,count){
+  row.replaceChildren()
+  let group
+  chars.forEach((char,i)=>{
+    if(!group || char===' ' || chars[i-1]===' '){
+      group=element('span','')
+      row.append(group)
+    }
+    const showLetter = count===undefined || i<count || level.selectedIndex===0
+    const box=element('span',char===' ' ? '␣' : showLetter ? char : '')
+    if(i<count) box.className='filled'
+    if(i===count) box.className='current'
+    group.append(box)
+  })
+}
 function update(){
   if(solved || !practice) return
   const word=deck[index].word
@@ -78,20 +93,10 @@ function update(){
     return
   }
   heading.replaceChildren()
-  const boxes=$('#boxes')
-  boxes.replaceChildren()
-  let group
-  chars.forEach((char,i)=>{
-    if(!group || char===' ' || chars[i-1]===' '){
-      group=element('span','')
-      boxes.append(group)
-    }
-    const hint=i<count || level.selectedIndex===0
-    const box=element('span',char===' ' ? '␣' : hint ? char : '')
-    box.className=i<count ? 'filled' : i===count ? 'current' : ''
-    group.append(box)
-  })
-  $('#tiles').replaceChildren(...(level.selectedIndex===1 ? remaining(pool,prefix).map(letter=>element('span',letter)) : []))
+  const tiles = $('#tiles')
+  tiles.hidden = level.selectedIndex !== 1
+  if(!tiles.hidden) renderBoxes(tiles,remaining(pool,prefix))
+  renderBoxes($('#boxes'),chars,count)
   $('#feedback').textContent=error ? 'Try again.' : chars[count]===' ' ? 'Press space' : ''
 }
 function show(){
@@ -113,7 +118,7 @@ function show(){
   $('#hint').textContent=practice?'Type to reveal the answer':'Use ← and → to switch cards'
   solved=false
   if(!practice) return reveal()
-  pool=shuffle(card.word)
+  pool=level.selectedIndex===1 ? shuffle(card.word) : []
   heading.className='typing'
   $('#details').hidden=true
   $('#exercise').hidden=false

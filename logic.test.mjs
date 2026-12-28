@@ -13,12 +13,15 @@ test('accent normalization, apostrophes and spaces',()=>{
   assert.equal(check("é’x y","e'x y").done,false)
   assert.equal(check("é’x y","é'xy").done,false)
 })
-test('shuffled letters retain duplicates and exclude spaces',()=>{
-  const pool=shuffle('aa b')
-  assert.deepEqual(pool.slice().sort(),['a','a','b'])
-  assert.notEqual(pool.join(''),'aab')
-  assert.deepEqual(remaining(pool,letters('a ')).sort(),['a','b'])
-  assert.equal(pool.length,3)
+test('shuffle keeps spaces and shuffles each word separately',()=>{
+  assert.equal(shuffle('ab  c dé').join(''),'ba  c éd')
+  assert.deepEqual(shuffle('x'),['x'])
+})
+test('using repeated letters leaves gaps in the same word and supports backspace',()=>{
+  const pool=letters('aba ba')
+  assert.deepEqual(remaining(pool,letters('aab a')),['','','',' ','b',''])
+  assert.deepEqual(remaining(pool,letters('a')),['','b','a',' ','b','a'])
+  assert.equal(pool.join(''),'aba ba')
 })
 test('simple accepts plain letters or correct accents, strict requires accents',()=>{
   const target='àâçéèêëîïôùûüÿ'
@@ -33,6 +36,6 @@ test('simple counts original accented tiles and reports the first error',()=>{
   const word='ééx'
   const result=check(word,'ez','simple')
   assert.deepEqual(result,{count:1,error:true,done:false})
-  assert.deepEqual(remaining(letters(word),letters(word).slice(0,result.count)),['é','x'])
+  assert.deepEqual(remaining(letters(word),letters(word).slice(0,result.count)),['','é','x'])
   assert.equal(check(word,'eéx','simple').done,true)
 })

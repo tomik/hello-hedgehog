@@ -19,17 +19,27 @@ export function shuffleInPlace(items) {
     ;[items[i],items[j]]=[items[j],items[i]]
   }
 }
-export function shuffle(word) {
-  const items = letters(word).filter(c=>c.trim())
-  shuffleInPlace(items)
-  if(items.length>1 && items.join('')===word.replaceAll(' ','')) items.push(items.shift())
-  return items
+export function shuffle(phrase) {
+  return phrase.split(/( )/).flatMap(word=>{
+    const items = letters(word)
+    shuffleInPlace(items)
+    if(items.length > 1 && items.join('') === word.normalize()) {
+      items.push(items.shift())
+    }
+    return items
+  })
 }
+
 export function remaining(pool,prefix) {
   const result = pool.slice()
-  for (const letter of prefix) {
-    const index = result.indexOf(letter)
-    if(index>=0) result.splice(index,1)
-  }
+  let wordStart = 0
+  prefix.forEach((letter,position)=>{
+    if(letter === ' ') {
+      wordStart = position + 1
+      return
+    }
+    const index = result.indexOf(letter,wordStart)
+    if(index >= 0) result[index] = ''
+  })
   return result
 }
