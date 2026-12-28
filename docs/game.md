@@ -16,11 +16,13 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 - **Pronunciation** of the word or phrase.
 - **Example audio** for each sentence in the target language.
 
+## Card order
+
+The game shuffles the deck each time you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card once before repeating the sequence. **Previous** takes you back through the same sequence.
+
 ## 1. Browsing
 
 The full card appears and the game plays the word or phrase aloud. Use the speaker beside the word to hear it again. Each example has its own speaker button. If the browser blocks automatic playback, press the speaker button to start it.
-
-Use **Previous** and **Next card** to move through the deck. After the last card, the deck starts again.
 
 ## 2. Practicing
 

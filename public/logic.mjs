@@ -13,12 +13,15 @@ export function check(word, input, mode='strict') {
   const error = typed.length > count
   return {count,error,done:!error && count === target.length}
 }
-export function shuffle(word) {
-  const items = letters(word).filter(c=>c.trim())
+export function shuffleInPlace(items) {
   for(let i=items.length-1;i>0;i--){
     const j = Math.floor(Math.random()*(i+1))
     ;[items[i],items[j]]=[items[j],items[i]]
   }
+}
+export function shuffle(word) {
+  const items = letters(word).filter(c=>c.trim())
+  shuffleInPlace(items)
   if(items.length>1 && items.join('')===word.replaceAll(' ','')) items.push(items.shift())
   return items
 }

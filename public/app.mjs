@@ -1,4 +1,4 @@
-import {letters,check,remaining,shuffle} from './logic.mjs'
+import {letters,check,remaining,shuffle,shuffleInPlace} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), level = $('#level'), heading = $('h1')
 const accents = $('#accents')
@@ -153,6 +153,7 @@ document.onkeydown=e=>{
 try{
   deck=await (await fetch('/cards')).json()
   if(deck.length){
+    shuffleInPlace(deck)
     $('#message').hidden=true
     $('#deck').hidden=false
     show()
