@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronunciation lab · Hello Hedgehog</title>
+<link rel="stylesheet" href="/lab.css">
+<script type="module" src="/lab.js"></script>
+<header><b>Hello Hedgehog</b><span>Local experiment</span></header>
+<main>
+<h1>Pronunciation lab</h1>
+<section>
+<div class="pair">
+<label>Target language<select id="locale"></select></label>
+<label id="deck">French deck<select id="card"><option value="">Custom phrase</option></select></label>
+</div>
+<label>Target phrase<input maxlength="120" type="text" id="phrase" placeholder="Enter a word or short phrase" autocomplete="off"></label>
+<div class="actions">
+<button id="listen">Listen to reference</button>
+<button id="record" disabled>Record</button>
+<button id="upload">Choose audio file</button>
+<input hidden id="file" type="file" accept="audio/*">
+</div>
+<p role="status" id="status">Connecting to the local model…</p>
+<audio id="take" controls hidden></audio>
+</section>
+<section>
+<div class="summary"><h2>Sound match</h2><strong id="score">—</strong></div>
+<canvas id="bar" height="80" aria-label="Sound matches along the recording. Click to play from that point."></canvas>
+<div class="legend"><span>Match</span><span>Different</span><span>Extra</span><span>Unscored</span></div>
+<div class="line"><b>Expected</b><div id="expected">—</div></div>
+<div class="line"><b>Detected</b><div id="heard">—</div></div>
+<p id="missing" hidden></p>
+<p>The score compares sequences of sounds. Accents and recognition errors can lower it. Shading follows approximate sound times. Select a point on the bar to replay from there.</p>
+</section>
+</main></html>

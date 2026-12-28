@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;color:#242342;background:#f6f6fc;font:16px/1.5 system-ui,sans-serif}
+header,.summary,.actions,.legend,.line{display:flex;align-items:center;gap:12px}
+header,.summary{justify-content:space-between}
+header{background:white;border-bottom:1px solid #e6e5f0;padding:16px 6%;font-size:21px;letter-spacing:-.7px}
+header span{font-size:13px;font-weight:600;letter-spacing:0;color:#5948d9}
+main{width:min(760px,93%);margin:32px auto}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-1.3px;margin:0 0 18px}
+section{padding:clamp(16px,4vw,28px);background:white;border:1px solid #e6e5f0;border-radius:20px;box-shadow:0 6px 22px #24234208;margin-bottom:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;color:#575773;font-size:14px;font-weight:600;min-width:0;margin-bottom:16px}
+button,input,select{font:inherit;border:1px solid #dcdcea;border-radius:10px;background:white;color:#282641;padding:11px 14px}
+input,select,audio{width:100%;margin-top:5px}
+input{font-size:23px}
+select{font-size:16px;font-weight:400}
+button{color:#5141c9;font-weight:600;cursor:pointer;font-size:15px}
+button:hover{background:#f2efff}
+button:disabled{opacity:.55;cursor:default}
+#record{background:#5948d9;color:white;padding-inline:24px}
+#record.active{background:#bf3650}
+.actions,.legend{flex-wrap:wrap}
+p,.legend{font-size:14px;color:#686880;margin:16px 0 0}
+#status{color:#51478a}
+h2{font-size:20px;margin:0}
+strong{color:#5948d9;font-size:26px}
+canvas{display:block;width:100%;height:40px;border-radius:9px;background:#e6e7ef;margin-top:14px}
+.legend{margin:10px 0 20px;gap:8px 18px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#21a478;margin-right:6px}
+.legend span:nth-child(2):before{background:#d95c50}
+.legend span:nth-child(3):before{background:#ecaa36}
+.legend span:last-child:before{background:#e6e7ef}
+.line{border-top:1px solid #eeeef6;padding:12px 0;align-items:baseline}
+.line b{font-size:14px;min-width:78px}
+.line div{font-size:20px;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:540px){.pair{display:block}.actions{gap:7px}button{padding:10px;font-size:14px}header{font-size:18px}}

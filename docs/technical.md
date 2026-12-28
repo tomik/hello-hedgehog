@@ -51,3 +51,22 @@ The required text fields are `word`, `translation`, `image` and `note`. Include 
 SQLite stores pending phrases, completed cards and copies of their media in data/cards.sqlite. Set CARDS_DIR to select a different database directory for all commands. Keep source media and imports under data/ or outside Git. Stop the server before copying the database for backup. GitHub does not back up this data.
 
 The `cards` table stores a pending phrase with a null `content` value. On import, the CLI reads the media files and embeds them as data URLs in the card JSON stored in `content`. The database is self-contained after import.
+
+## Local pronunciation lab
+
+The optional lab runs in a separate Python process. From the project root on Apple silicon with Python 3.9, run the setup once with internet access, then start the server.
+
+```sh
+sh speech/setup.sh
+data/speech-env/bin/python speech/server.py
+```
+
+Open [the lab](http://127.0.0.1:3001/). Set `LAB_PORT` to change the port. The lab reads completed French cards from the same SQLite file as the game. With an empty deck use custom phrases. Choose a language before entering text. The initial choices are French, British English, German, Spanish, Italian and Polish. Quality varies with the language and speaker.
+
+Setup installs Python dependencies and downloads the [multilingual Wav2Vec2 checkpoint](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft) (Apache 2.0, about 1.26 GB) into ignored data directories. [eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL 3 or later) supplies expected sounds and synthetic reference audio when a card recording is unavailable. Review redistribution terms before packaging the engine.
+
+The browser decodes a recording to mono 16 kHz PCM and sends it to the loopback server. The server processes it in memory. The browser keeps the latest clip for playback until the user replaces it, changes the prompt or leaves. No remote speech service is involved.
+
+The recognizer decodes sounds without seeing the prompt. After collapsing repeating CTC labels and removing blanks, the lab aligns the detected events with the expected sounds using edit distance. Each insertion, deletion and substitution costs one. The score is 100 times one minus the distance divided by the longer sequence length. The bar interpolates colors between estimated detection times. These times are approximate and the colors represent alignment categories. Validate the results against human judgments across speakers and languages before setting thresholds.
+
+Run `python3 -m unittest discover -s speech` for alignment tests. Compare recordings of the intended phrase with omitted sounds, unrelated speech, silence and multiple accents. Keep test audio under `data/`.

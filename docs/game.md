@@ -54,3 +54,11 @@ You can switch between two spelling modes at any difficulty.
 - **Simple** also accepts the plain letter. For example, typing e for é fills the box with é. A different accent, such as è, still counts as a mistake.
 
 The answer and shuffled boxes always use the original French spelling. The browser remembers your accent setting when local storage is available.
+
+## Pronunciation lab (experiment)
+
+The [local lab](http://127.0.0.1:3001/) runs separately from the deck. Pick a French card or enter a short phrase in the selected language. Listen to the reference, then press **Record** and **Stop** or choose an audio clip. Replay your attempt to compare it with the reference.
+
+The colored bar follows the recording. Green marks matching sounds, red marks differences, amber marks extra sounds and gray marks unscored time. Select a point to play from there. Missing sounds appear below the comparison because they have no recorded time.
+
+The percentage measures agreement between two sound sequences. A legitimate accent, a poor recording or a recognition error can lower it. Use it to compare attempts while testing. The lab has no pass threshold and awards no card completions.
