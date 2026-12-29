@@ -28,7 +28,9 @@ The game remembers which deck each card belongs to across sessions. New vocabula
 
 ## How well do you know each card?
 
-Each card starts with **zero hedgehogs**. The four icons at the bottom right show your progress. Finishing a practice level colors in one hedgehog. The full card appears so you can review it. The next time you practice that card, you get the next set of clues.
+Each card starts with **zero hedgehogs**. The game chooses the practice level automatically for each card. The four hedgehogs at the bottom right show how many levels you’ve completed. Selecting a hedgehog has no effect on your level.
+
+Finish a level to earn one hedgehog and reveal the full card for review. The game saves your progress immediately. For example, if you earn your second hedgehog and close the game, you’ll start at Level 3 the next time you practice that card.
 
 | Hedgehogs earned | Next practice |
 | --- | --- |

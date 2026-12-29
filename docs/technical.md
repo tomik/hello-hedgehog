@@ -23,6 +23,8 @@ The server binds to `127.0.0.1` and serves the browser app at `/`. The browser l
 
 SQLite stores the number of completed levels per word in `card_progress`. A missing row means zero. Previous manual ratings are separate from earned progress. Reimporting the same word and moving between decks preserve progress. All browsers using this database share progress.
 
+The browser chooses the next exercise with `Math.min(completed + 1, 4)`. After four completions, further practice uses Level 4 and skips the progress write. Archiving remains a separate action.
+
 `GET /decks` includes a `progress` array of `word` and `completed` pairs. After a successful practice answer the browser sends the exact `word` and the exercise `level` (1–4) as JSON to `PUT /completions`. The server advances only the next consecutive level and returns the saved count. Duplicate submissions return the existing count. Skipping a level returns 409. Reload other open tabs to see changes.
 
 ## Add cards
