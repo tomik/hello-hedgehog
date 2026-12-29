@@ -22,6 +22,15 @@ function attachHint(button) {
   button.onmouseenter = button.onfocus = () => {
     tooltip.textContent = button.getAttribute('aria-label')
     tooltip.hidden = false
+    const row = tooltip.parentElement.getBoundingClientRect()
+    const icon = button.getBoundingClientRect()
+    const card = $('article').getBoundingClientRect()
+    const center = icon.left + icon.width / 2
+    const left = Math.max(card.left + 10, Math.min(
+      center - tooltip.offsetWidth / 2, card.right - tooltip.offsetWidth - 10
+    ))
+    tooltip.style.setProperty('--hint-left', (left - row.left) + 'px')
+    tooltip.style.setProperty('--pointer', (center - left) + 'px')
   }
   button.onmouseleave = button.onblur = () => { tooltip.hidden = true }
   button.onkeydown = event => {

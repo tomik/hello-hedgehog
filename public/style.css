@@ -100,13 +100,16 @@ h1.typing{display:none}
 
 #learner{margin-left:auto;min-width:0;max-width:45%}
 #result:empty{display:none}
-.actions{display:flex;align-items:center;gap:6px;position:relative;margin-top:22px}
+article{position:relative}
+.content{padding-bottom:88px}
+.actions{position:absolute;bottom:20px;right:24px;display:flex;align-items:center;gap:6px}
 #rating{display:flex;align-items:center}
 #transfer{
   width:42px;height:40px;padding:0;border:0;border-radius:9px;
-  background:#dcf6ef;color:#087964
+  background:#e5efec;color:#4f8278
 }
-#transfer:hover,#transfer:focus-visible{background:#bcebdd}
+#transfer:not(:hover,:focus-visible) span{opacity:.6;filter:saturate(.6)}
+#transfer:hover,#transfer:focus-visible{background:#bcebdd;color:#087964}
 #transfer span{position:relative;font-size:24px;line-height:32px;padding-bottom:7px}
 #transfer span::after{
   content:"";position:absolute;bottom:4px;left:0;right:0;height:12px;
@@ -116,10 +119,14 @@ h1.typing{display:none}
 #transfer.restore{color:#3156ad;background:#e4edff}
 #transfer.restore span::after{content:"↑";background:#3156ad;color:white;font:700 12px/12px sans-serif}
 #levelHint{
-  position:absolute;bottom:calc(100% + 8px);left:0;z-index:1;
+  position:absolute;bottom:calc(100% + 10px);left:var(--hint-left);z-index:1;
   width:max-content;max-width:min(270px,75vw);padding:8px 12px;
   background:var(--ink);color:white;border-radius:9px;font-size:13px;
   box-shadow:0 3px 12px #20224024;pointer-events:none
+}
+#levelHint::after{
+  content:"";position:absolute;top:100%;left:var(--pointer);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink)
 }
 #rating button{padding:0;width:38px;height:40px;border:0;background:transparent;font-size:25px;border-radius:9px}
 #rating button.dim{filter:grayscale(1);opacity:.32}

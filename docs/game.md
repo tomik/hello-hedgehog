@@ -32,7 +32,7 @@ Every card starts at **Level 1** for each learner. Choose your name from the men
 
 Count the colored hedgehogs among the first four icons to see your level. Hover over a hedgehog or focus it with the keyboard to preview its clues. Select the third hedgehog to set Level 3, for example. Choose a higher level when you need fewer clues or a lower one when you want more help. Only you change the level. Completing a card leaves its level in place.
 
-On a full card, the hedgehogs are beside the archive controls. You can also adjust the level while typing. The clues change immediately and you keep the letters you’ve entered. The game remembers your level when you archive or restore the card.
+The level icons sit in the bottom-right corner of the card, beside the archive button when the full card is visible. You can also adjust the level while typing. The clues change immediately and you keep the letters you’ve entered. The game remembers your level when you archive or restore the card.
 
 ## Card order
 
