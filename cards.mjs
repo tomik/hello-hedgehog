@@ -43,15 +43,58 @@ if (command === 'add' && args.length) {
   db.exec('COMMIT')
   console.log('Imported', cards.length)
 } else if (command === 'serve') {
+  db.exec('CREATE TABLE IF NOT EXISTS archive (word TEXT PRIMARY KEY REFERENCES cards(word) ON DELETE CASCADE)')
+  const listCards = db.prepare(`
+    SELECT cards.content, archive.word IS NOT NULL AS archived
+    FROM cards LEFT JOIN archive USING(word)
+    WHERE cards.content IS NOT NULL ORDER BY cards.rowid
+  `)
+  const archive = db.prepare(`
+    INSERT OR IGNORE INTO archive(word)
+    SELECT word FROM cards WHERE word = ? AND content IS NOT NULL
+  `)
+  const restore = db.prepare('DELETE FROM archive WHERE word = ?')
+  const exists = db.prepare('SELECT 1 FROM cards WHERE word = ? AND content IS NOT NULL')
+
+  async function setArchive(req,res) {
+    if (req.method !== 'PUT') return res.writeHead(405).end()
+    if (req.headers['content-type'] !== 'application/json' ||
+        (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host)) {
+      return res.writeHead(403).end()
+    }
+    let body = ''
+    try {
+      req.setEncoding('utf8')
+      for await (const chunk of req) {
+        body += chunk
+        if (body.length > 65536) return res.writeHead(413).end()
+      }
+      const {word, archived} = JSON.parse(body)
+      if (!valid(word) || typeof archived !== 'boolean') return res.writeHead(400).end()
+      if (!exists.get(word)) return res.writeHead(404).end()
+      const change = archived ? archive : restore
+      change.run(word)
+      res.writeHead(204).end()
+    } catch (error) {
+      res.writeHead(error.code === 'ERR_SQLITE_ERROR' ? 500 : 400).end()
+    }
+  }
+
   const files = {'/':'index.html','/app.mjs':'app.mjs','/logic.mjs':'logic.mjs','/style.css':'style.css'}
   const port = Number(process.env.PORT || 3000)
   createServer((req,res)=>{
     if (req.headers.host !== '127.0.0.1:'+port && req.headers.host !== 'localhost:'+port) return res.writeHead(403).end()
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Security-Policy',"default-src 'self'; img-src data:; media-src data:; frame-ancestors 'none'")
-    if (req.url === '/cards') {
+    if (req.url === '/archive') return setArchive(req,res)
+    if (req.url === '/cards' || req.url === '/decks') {
       res.setHeader('Content-Type','application/json')
-      return res.end(JSON.stringify(db.prepare('SELECT content FROM cards WHERE content IS NOT NULL ORDER BY rowid').all().map(row=>JSON.parse(row.content))))
+      const decks = {working: [], archive: []}
+      for (const row of listCards.iterate()) {
+        const deck = row.archived ? decks.archive : decks.working
+        deck.push(JSON.parse(row.content))
+      }
+      return res.end(JSON.stringify(req.url === '/cards' ? decks.working : decks))
     }
     if (!Object.hasOwn(files,req.url)) return res.writeHead(404).end()
     const file = files[req.url]

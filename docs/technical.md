@@ -15,7 +15,9 @@ Use Node.js 24 from the repository root. No package installation is needed. Run 
 
 On a Mac with the ChatGPT desktop app, if node is missing from your terminal, you can use `"/Applications/ChatGPT.app/Contents/Resources/node" cards.mjs serve` when that executable is installed.
 
-The server binds to `127.0.0.1` and serves the browser app at `/`. The `/cards` endpoint returns a JSON array of completed cards in database row order, including their media. The browser fetches the whole deck on page load.
+The server binds to `127.0.0.1` and serves the browser app at `/`. The browser loads `GET /decks` on page load. It returns `working` and `archive` arrays of complete cards in database row order, including their media. `GET /cards` returns the working array alone.
+
+`PUT /archive` accepts a JSON object with the exact `word` key and a boolean `archived` flag. Use `true` to archive and `false` to restore. Repeating a request is safe. The server returns 204 on success and 404 for missing or pending words.
 
 ## Add cards
 
@@ -47,6 +49,8 @@ Use a JSON array with this structure. Replace the placeholders and supply local 
 The required text fields are `word`, `translation`, `image` and `note`. Include one to three examples, each with a French sentence (`fr`) and its English translation (`en`). Images may be PNG, JPEG, WebP or SVG. Audio may be MP3, M4A or WAV. Each `audio` path is optional. When a recording is missing, the browser requests French speech synthesis (`fr-FR`) for that word or sentence. Voice availability and quality vary. Use reviewed recordings for reliable pronunciation.
 
 ## Storage
+
+The server creates the SQLite `archive` table on startup. It stores the keys of learned cards. Existing and newly imported words start in the working deck. Reimporting a card with the same key preserves its deck. Membership is shared by everyone using the same database. Reload other open tabs to see changes.
 
 SQLite stores pending phrases, completed cards and copies of their media in data/cards.sqlite. Set CARDS_DIR to select a different database directory for all commands. Keep source media and imports under data/ or outside Git. Stop the server before copying the database for backup. GitHub does not back up this data.
 

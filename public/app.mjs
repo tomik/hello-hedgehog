@@ -2,6 +2,10 @@ import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logi
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), level = $('#level'), heading = $('h1')
 const accents = $('#accents')
+const collection = $('#collection')
+const transfer = $('#transfer')
+const positions = {working: 0, archive: 0}
+let decks, saving = false
 try {
   if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
 } catch { /* Storage may be disabled. Keep the default for this session. */ }
@@ -102,9 +106,21 @@ function update(){
 }
 function show(){
   stop()
-  const card=deck[index]
+  const archived = collection.value === 'archive'
+  collection.options[0].textContent = 'Working deck (' + decks.working.length + ')'
+  collection.options[1].textContent = 'Archive (' + decks.archive.length + ')'
+  $('#deck').hidden = !deck.length
+  $('#message').hidden = !!deck.length
+  $('#transfer span').textContent = archived ? 'Restore to working deck' : 'Archive'
   $('#browse').setAttribute('aria-pressed',!practice)
   $('#practice').setAttribute('aria-pressed',practice)
+  if (!deck.length) {
+    $('#message').textContent = archived ? 'Your archive is empty.' :
+      'Your working deck is empty. Open the archive to restore a card or add new vocabulary.'
+    collection.focus()
+    return
+  }
+  const card = deck[index]
   $('#settings').hidden=!practice
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
   $('progress').max=deck.length
@@ -129,6 +145,46 @@ function show(){
   answer.focus()
   if(level.selectedIndex!==3) play(card)
 }
+collection.onchange = () => {
+  const previous = collection.value === 'working' ? 'archive' : 'working'
+  positions[previous] = index
+  deck = decks[collection.value]
+  index = positions[collection.value]
+  $('#result').textContent = ''
+  show()
+}
+
+transfer.onclick = async () => {
+  if (saving || !deck.length || (practice && !solved)) return
+  const card = deck[index]
+  const archived = collection.value === 'working'
+  saving = true
+  $('main').inert = true
+  $('nav').inert = true
+  try {
+    const response = await fetch('/archive', {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({word: card.word, archived}),
+      signal: AbortSignal.timeout(10000)
+    })
+    if (!response.ok) throw Error('Could not move card')
+  } catch {
+    $('#result').textContent = 'Could not confirm the move. Try again or reload.'
+    return
+  } finally {
+    saving = false
+    $('main').inert = false
+    $('nav').inert = false
+  }
+  deck.splice(index,1)
+  const destination = archived ? decks.archive : decks.working
+  destination.push(card)
+  if (index >= deck.length) index = 0
+  $('#result').textContent = archived ? 'Card archived' : 'Card restored'
+  show()
+}
+
 function move(step){
   index=(index+step+deck.length)%deck.length
   show()
@@ -147,21 +203,24 @@ accents.onchange=()=>{
     if(!solved) answer.focus()
   }
 }
-$('#browse').onclick=()=>{practice=false;show()}
-$('#practice').onclick=()=>{practice=true;show()}
+$('#browse').onclick=()=>{if(!deck) return;practice=false;show()}
+$('#practice').onclick=()=>{if(!deck) return;practice=true;show()}
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
-  if(!deck?.length || e.target===accents || e.target===level || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
+  if(saving || !deck?.length || e.target===collection || e.target===accents || e.target===level || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
   if(e.key==='ArrowRight') move(1)
   if(e.key==='ArrowLeft') move(-1)
 }
 try{
-  deck=await (await fetch('/cards')).json()
-  if(deck.length){
-    shuffleInPlace(deck)
-    $('#message').hidden=true
-    $('#deck').hidden=false
+  const response = await fetch('/decks')
+  if (!response.ok) throw Error('Could not load decks')
+  decks = await response.json()
+  if(decks.working.length || decks.archive.length){
+    shuffleInPlace(decks.working)
+    shuffleInPlace(decks.archive)
+    deck = decks.working
+    $('#deckBar').hidden = false
     show()
   } else $('#message').textContent='No cards yet. Import a deck with node cards.mjs import data/deck.json and reload. See docs/technical.md.'
 }catch(error){

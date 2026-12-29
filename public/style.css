@@ -93,3 +93,9 @@ h1.typing{display:none}
 @media(max-width:500px){
   .box-row>span>span{width:26px;height:38px;font-size:19px}
 }
+#deckBar{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+#collection{color:var(--accent);max-width:100%}
+#result{color:var(--ink);font-size:14px}
+#transfer{margin-top:20px;padding:9px 14px;font-size:14px;color:var(--accent)}
+#transfer svg{width:17px;height:17px}
+#message{padding:24px;background:white;border-radius:16px}
