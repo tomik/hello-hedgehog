@@ -147,3 +147,30 @@ article{position:relative}
   #deckBar{gap:6px}
   #deckBar select{font-size:14px;padding:8px 4px}
 }
+
+#home{text-align:center;max-width:820px;margin:0 auto}
+.mascot{display:block;width:220px;height:auto;margin:0 auto 15px;stroke:none}
+#home p{font-size:19px;color:#686a82;margin:10px 0 36px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.choices button{
+  text-align:left;padding:30px 26px;gap:18px;border-radius:22px;
+  box-shadow:0 6px 22px #27235509;color:var(--accent)
+}
+.choices button:disabled{opacity:.55;cursor:default}
+.choices button:enabled:hover{background:white;border-color:currentColor;transform:translateY(-3px)}
+.choices span{flex:1;font-size:15px;line-height:1.55;font-weight:400;color:#62647d}
+.choices strong{display:block;font-size:24px;color:var(--ink);letter-spacing:-.7px;margin-bottom:4px}
+.choices svg:first-child{width:54px;height:54px;padding:13px;border-radius:16px;background:#ece9ff}
+#startPractice{color:#147765}
+#startPractice svg:first-child{background:#dff7ed}
+#backHome{padding:9px 13px;color:var(--accent)}
+#backHome svg{transform:rotate(180deg);width:17px}
+@media(max-width:760px){
+  .mascot{width:170px;margin-top:24px}
+  #home p{font-size:16px;margin-bottom:24px}
+  .choices{gap:14px}
+  .choices button{padding:18px 16px;gap:12px}
+  .choices strong{font-size:21px}
+  .choices span{font-size:14px}
+  .choices svg:first-child{width:44px;height:44px;padding:10px}
+}

@@ -6,22 +6,53 @@
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.mjs"></script>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="browseIcon" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="practiceIcon" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 </svg>
 <header><div class="brand"><i></i>Hello Hedgehog</div>
-<nav><button id="browse" aria-pressed="true"><svg><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Browse</button>
-<button id="practice" aria-pressed="false"><svg><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></svg>Practice</button></nav>
+<nav hidden><button id="browse" aria-pressed="true"><svg><use href="#browseIcon"/></svg>Browse</button>
+<button id="practice" aria-pressed="false"><svg><use href="#practiceIcon"/></svg>Practice</button></nav>
 <div class="language"><i></i>French <span>→</span> English</div></header>
 <main>
-<div id="deckBar" hidden>
+<section id="home" aria-labelledby="welcome">
+<svg class="mascot" viewBox="0 0 260 155" aria-hidden="true">
+  <ellipse cx="130" cy="142" rx="91" ry="8" fill="#e7e4f9"/>
+  <path fill="#f3ac41" d="M37 31q2 12 12 13-10 2-12 13-2-11-12-13 10-1 12-13M221 66q2 9 10 10-8 1-10 10-2-9-10-10 8-1 10-10"/>
+  <path stroke="#9382f4" stroke-width="4" d="M192 29l8-10m1 20 13-4M46 83l-12-4"/>
+  <path fill="#784831" d="M64 118 48 94l12-1-12-25 16 2-4-25 16 5 2-25 15 9 8-22 14 12 15-19 14 18 18-11 6 22 17-8 1 24 17-5-5 25 15-2-12 24 11 2-17 26Z"/>
+  <path stroke="#b57b4e" stroke-width="4" d="M76 66l-5-9m17-10-2-8m23 2-1-12m22 3v-9m21 18 4-11m16 20 5-10m12 29 5-10"/>
+  <path fill="#ffe2b7" d="M130 60C88 14 34 119 130 127 226 119 172 14 130 60"/>
+  <g fill="#382537"><circle cx="102" cy="77" r="5"/><circle cx="158" cy="77" r="5"/><ellipse cx="130" cy="87" rx="9" ry="6"/></g>
+  <path stroke="#382537" stroke-width="2.5" d="M124 97q6 6 12 0"/>
+  <g fill="#fa987f"><ellipse cx="89" cy="88" rx="8" ry="4"/><ellipse cx="171" cy="88" rx="8" ry="4"/></g>
+  <path fill="#fff" stroke="#5844ca" stroke-width="3" d="M130 112Q105 96 65 96l5 34 60 13 60-13 5-34q-40 0-65 16Z"/>
+  <path fill="#7964e7" d="M62 101q44 3 68 16v28l-64-12Z"/>
+  <path fill="#5745c7" d="M198 101q-44 3-68 16v28l64-12Z"/>
+  <g fill="#ffe2b7" stroke="#bc7f51"><ellipse cx="68" cy="114" rx="11" ry="9"/><ellipse cx="192" cy="114" rx="11" ry="9"/></g>
+</svg>
+<h1 id="welcome">Bonjour!</h1>
+<p>How would you like to study French?</p>
+<div class="choices">
+<button id="startBrowse" disabled><svg><use href="#browseIcon"/></svg>
+<span><strong>Browse</strong>Explore cards, hear pronunciation and read examples.</span>
+<svg><use href="#arrow"/></svg></button>
+<button id="startPractice" disabled><svg><use href="#practiceIcon"/></svg>
+<span><strong>Practice</strong>Type the French words and phrases to earn hedgehogs.</span>
+<svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section id="lesson" hidden>
+<div id="deckBar">
+<button id="backHome"><svg><use href="#arrow"/></svg>Home</button>
 <select id="collection" aria-label="Deck">
 <option value="working">Working deck</option>
 <option value="archive">Archive</option>
 </select>
 </div>
 <p id="result" role="status"></p>
-<p id="message" role="status">Loading cards…</p>
+
 <section hidden id="deck">
 <div class="strip"><strong id="counter"></strong><progress></progress>
 <div id="settings" hidden>
@@ -58,4 +89,6 @@
 </div></footer>
 <p id="notice" role="status"></p>
 </section>
+</section>
+<p id="message" role="status">Loading cards…</p>
 </main></html>

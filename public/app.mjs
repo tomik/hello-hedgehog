@@ -1,6 +1,6 @@
 import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
-const answer = $('#answer'), heading = $('h1')
+const answer = $('#answer'), heading = $('.heading h1')
 const accents = $('#accents')
 const collection = $('#collection')
 const transfer = $('#transfer')
@@ -285,14 +285,34 @@ accents.onchange=()=>{
     if(!solved) answer.focus()
   }
 }
-$('#browse').onclick=()=>{if(!deck) return;practice=false;show()}
-$('#practice').onclick=()=>{if(!deck) return;practice=true;show()}
+function openMode(isPractice) {
+  practice = isPractice
+  $('#home').hidden = true
+  $('#lesson').hidden = false
+  $('nav').hidden = false
+  show()
+  if (!practice && deck.length) $('#listen').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+
+$('#startBrowse').onclick = $('#browse').onclick = () => openMode(false)
+$('#startPractice').onclick = $('#practice').onclick = () => openMode(true)
+$('#backHome').onclick = () => {
+  stop()
+  $('#message').hidden = true
+  $('#result').textContent = ''
+  $('#lesson').hidden = true
+  $('nav').hidden = true
+  $('#home').hidden = false
+  $(practice ? '#startPractice' : '#startBrowse').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
 $('#prev').onclick=()=>move(-1)
 $('#again').onclick=show
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
-  if(saving || !deck?.length || e.target===collection || e.target===accents) return
+  if($('#lesson').hidden || saving || !deck?.length || e.target===collection || e.target===accents) return
   if(e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
   e.preventDefault()
   move(e.key==='ArrowRight' ? 1 : -1)
@@ -306,8 +326,9 @@ try{
     shuffleInPlace(decks.working)
     shuffleInPlace(decks.archive)
     deck = decks.working
-    $('#deckBar').hidden = false
-    show()
+    $('#message').hidden = true
+    $('#startBrowse').disabled = false
+    $('#startPractice').disabled = false
   } else $('#message').textContent='No cards yet. Import a deck with node cards.mjs import data/deck.json and reload. See docs/technical.md.'
 }catch(error){
   $('#message').hidden=false

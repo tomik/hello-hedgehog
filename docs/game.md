@@ -2,6 +2,10 @@
 
 Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard at a time. Each card represents a word or short phrase.
 
+## Home
+
+Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. Use **Home** beside the deck menu to return to the start screen. This stops playback and clears any unfinished answer. Your current deck and position are remembered until you reload the page.
+
 ## Languages
 
 - **Target language** is the language you want to learn. In this version it is French.
@@ -18,7 +22,7 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 
 ## Working deck and archive
 
-The game opens on your **Working deck**, which holds the vocabulary you’re learning. Use the deck menu above the card to see how many cards are in each deck and switch between them.
+Your first session starts with the **Working deck**, which holds the vocabulary you’re learning. Use the deck menu above the card to see how many cards are in each deck and switch between them.
 
 When you’ve learned a word or phrase, select the hedgehog in the muted green box at the right end of the row to **Archive** the card. In Browse you can do this immediately. In Practice the button appears after you type the correct answer. The game removes the card from both Browse and Practice in the working deck, updates the counts and advances to the next working card.
 
