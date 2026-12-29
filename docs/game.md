@@ -48,6 +48,8 @@ Hover over an icon or focus it with the keyboard. A tooltip points to that icon 
 
 The game shuffles each deck independently when you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card in the selected deck once before repeating the sequence. **Previous** takes you back through the same sequence.
 
+Press **←** for the previous card or **→** for the next, even while typing. Leaving an unfinished card clears the partial answer and preserves earned hedgehogs.
+
 ## 1. Browsing
 
 The full card appears and the game plays the word or phrase aloud. Use the speaker beside the word to hear it again. Each example has its own speaker button. If the browser blocks automatic playback, press the speaker button to start it.

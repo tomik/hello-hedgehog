@@ -273,7 +273,7 @@ function move(step){
 }
 answer.onclick=answer.onselect=()=>answer.setSelectionRange(answer.value.length,answer.value.length)
 answer.onkeydown=e=>{
-  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) e.preventDefault()
+  if(['Home','End'].includes(e.key)) e.preventDefault()
 }
 answer.oninput=e=>{if(!e.isComposing) update()}
 answer.oncompositionend=()=>{if(!solved) update()}
@@ -289,9 +289,11 @@ $('#practice').onclick=()=>{if(!deck) return;practice=true;show()}
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
-  if(saving || !deck?.length || e.target===collection || e.target===accents || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
-  if(e.key==='ArrowRight') move(1)
-  if(e.key==='ArrowLeft') move(-1)
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
+  if(saving || !deck?.length || e.target===collection || e.target===accents) return
+  if(e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+  e.preventDefault()
+  move(e.key==='ArrowRight' ? 1 : -1)
 }
 try{
   const response = await fetch('/decks')
