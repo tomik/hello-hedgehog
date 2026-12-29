@@ -103,7 +103,13 @@ h1.typing{display:none}
 #learner{margin-left:auto;min-width:0;max-width:45%}
 #result:empty{display:none}
 .actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px}
-#rating{display:flex;align-items:center}
+#rating{display:flex;align-items:center;position:relative}
+#levelHint{
+  position:absolute;bottom:calc(100% + 8px);left:0;z-index:1;
+  width:max-content;max-width:min(270px,75vw);padding:8px 12px;
+  background:var(--ink);color:white;border-radius:9px;font-size:13px;
+  box-shadow:0 3px 12px #20224024;pointer-events:none
+}
 #level{font-size:14px;font-weight:650;margin-right:8px;white-space:nowrap}
 #rating button{padding:0;width:38px;height:40px;border:0;background:transparent;font-size:25px;border-radius:9px}
 #rating button.dim{filter:grayscale(1);opacity:.32}

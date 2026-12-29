@@ -30,7 +30,7 @@ The game remembers which deck each card belongs to across sessions. New vocabula
 
 Every card starts at **Level 1** for each learner. Choose your name from the menu next to the deck selector, or choose **+ Add learner** to create a local profile. Learners share the working deck and archive. Each learner has their own card levels.
 
-The colored hedgehogs show your level. Select the third hedgehog to set Level 3, for example. Choose a higher level when you need fewer clues or a lower one when you want more help. Only you change the level. Completing a card leaves its level in place.
+The colored hedgehogs show your level. Hover over a hedgehog or focus it with the keyboard to preview its clues. Select the third hedgehog to set Level 3, for example. Choose a higher level when you need fewer clues or a lower one when you want more help. Only you change the level. Completing a card leaves its level in place.
 
 On a full card, the hedgehogs are beside the archive controls. You can also adjust the level while typing. The clues change immediately and you keep the letters you’ve entered. The game remembers your level when you archive or restore the card.
 

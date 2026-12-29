@@ -12,12 +12,25 @@ try {
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
 const profiles = new Map()
 let activeLearner, level
-const hints = ['Copy the letters', 'Unscramble each word', 'Listen and recall', 'Recall without audio']
+const hints = ['Faint letters and audio', 'Shuffled letters and audio', 'Audio without letter hints', 'Picture and translation only']
+const tooltip = element('span','')
+tooltip.id = 'levelHint'
+tooltip.hidden = true
+tooltip.setAttribute('aria-hidden','true')
+$('#rating').append(tooltip)
 const icons = hints.map((hint,index)=>{
   const button = element('button','🦔')
   const value = index + 1
-  button.title = 'Level ' + value + ' — ' + hint
-  button.setAttribute('aria-label',button.title)
+  const description = 'Level ' + value + ' · ' + hint
+  button.setAttribute('aria-label',description)
+  button.onmouseenter = button.onfocus = () => {
+    tooltip.textContent = description
+    tooltip.hidden = false
+  }
+  button.onmouseleave = button.onblur = () => { tooltip.hidden = true }
+  button.onkeydown = event => {
+    if (event.key === 'Escape') tooltip.hidden = true
+  }
   button.onclick = () => changeLevel(value)
   $('#rating').append(button)
   return button
