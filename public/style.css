@@ -48,7 +48,10 @@ h2,label{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:#717
 aside{background:#f5f4ff;color:#514e78;padding:15px;border-radius:12px;font-size:14px;margin-top:26px;align-items:flex-start}
 aside svg{color:var(--accent)}
 footer{margin-top:26px;justify-content:space-between}
-#hint{flex:1}
+.hints{flex:1;text-align:center;color:#696980;font-size:14px}
+.hints span{display:inline-block}
+.hints span+span::before{content:" · ";white-space:pre}
+#deck[hidden]+footer :is(#prev,.forward,#hint){display:none}
 .forward{display:flex;gap:10px}
 #again{color:var(--accent)}
 #prev svg{transform:rotate(180deg)}
@@ -70,7 +73,7 @@ article img{height:clamp(180px,55vw,300px)}
 .strip{gap:10px;margin-bottom:12px}
 main{margin-top:14px}
 footer{flex-wrap:wrap;margin-top:16px}
-#hint{order:3;flex:0 0 100%}
+.hints{order:3;flex:0 0 100%}
 footer button{padding:12px}
 }
 @media(max-width:960px){
@@ -88,17 +91,19 @@ footer button{padding:12px}
 .entry:focus-within .current{border-bottom-width:5px}
 h1.typing{display:none}
 @media(max-width:500px){
-  footer:has(#again:not([hidden])) #prev span{display:none}
+  footer{gap:5px}
+  footer #backHome span,footer:has(#again:not([hidden])) #prev span{display:none}
+  footer #backHome,footer #prev{padding:10px}
   .forward{gap:6px}
   .forward button,.forward #next{padding:12px 9px;gap:5px;font-size:14px}
 }
 @media(max-width:390px){
-  .forward #again svg{display:none}
+  .forward #again svg,.forward #next svg{display:none}
+  .forward button,.forward #next{padding:11px 6px;font-size:13px}
 }
 @media(max-width:500px){
   .box-row>span>span{width:26px;height:38px;font-size:19px}
 }
-#deckBar{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 #result{color:var(--ink);font-size:14px}
 #message{padding:24px;background:white;border-radius:16px}
 
@@ -152,7 +157,7 @@ article{position:relative}
 #startPractice{color:#147765}
 #startPractice svg:first-child{background:#dff7ed}
 #backHome{padding:9px 13px;color:var(--accent)}
-#backHome svg{transform:rotate(180deg);width:17px}
+#backHome svg{width:18px}
 @media(max-width:760px){
   .mascot{width:170px;margin-top:24px}
   #home p{font-size:16px;margin-bottom:24px}
@@ -161,4 +166,8 @@ article{position:relative}
   .choices strong{font-size:21px}
   .choices span{font-size:14px}
   .choices svg:first-child{width:44px;height:44px;padding:10px}
+}
+
+@media(min-width:501px) and (max-width:640px){
+  footer #backHome span,footer #prev span{display:none}
 }
