@@ -56,8 +56,9 @@ footer{margin-top:26px;justify-content:space-between}
 .forward{margin-left:auto}
 footer button{min-height:48px}
 #again{color:var(--accent)}
+#prev,#next{width:144px;height:48px;padding:0 12px}
 #prev svg{transform:rotate(180deg)}
-#next{background:var(--accent);color:white;border-color:transparent;padding:13px 23px}
+#next{background:var(--accent);color:white;border-color:transparent}
 #next:hover{background:#4633c5}
 #hint,#notice{text-align:center;font-size:14px}
 .correct,#hint.success{color:var(--green)}
@@ -92,16 +93,21 @@ footer button{padding:12px}
 #boxes .current{border:2px solid var(--accent);background:#eeeaff;color:#8176c4;box-shadow:0 0 0 3px #5948d924}
 .entry:focus-within .current{border-bottom-width:5px}
 h1.typing{display:none}
+@media(max-width:640px){
+  footer #backHome span{display:none}
+  #prev,#next{width:112px;font-size:14px;gap:5px;padding:0 6px}
+}
 @media(max-width:500px){
   footer{gap:5px}
-  footer #backHome span,footer:has(#again:not([hidden])) #prev span{display:none}
-  footer #backHome,footer #prev{padding:10px}
+  footer:has(#again:not([hidden])) :is(#prev,#next){width:56px}
+  footer:has(#again:not([hidden])) :is(#prev,#next) span{display:none}
+  footer #backHome{padding:10px}
   .backward,.forward{gap:6px}
-  .forward button,.forward #next{padding:12px 9px;gap:5px;font-size:14px}
+  #again{padding:12px 9px;gap:5px;font-size:14px}
 }
 @media(max-width:390px){
-  .forward #again svg,.forward #next svg{display:none}
-  .forward button,.forward #next{padding:11px 6px;font-size:13px}
+  #again svg{display:none}
+  #again{padding:11px 6px;font-size:13px}
 }
 @media(max-width:500px){
   .box-row>span>span{width:26px;height:38px;font-size:19px}
@@ -166,8 +172,4 @@ article{position:relative}
   .choices strong{font-size:21px}
   .choices span{font-size:14px}
   .choices svg:first-child{width:44px;height:44px;padding:10px}
-}
-
-@media(min-width:501px) and (max-width:640px){
-  footer #backHome span,footer #prev span{display:none}
 }
