@@ -56,24 +56,16 @@ if (command === 'add' && args.length) {
   const restore = db.prepare('DELETE FROM archive WHERE word = ?')
   const exists = db.prepare('SELECT 1 FROM cards WHERE word = ? AND content IS NOT NULL')
 
-  // Import the original profile once when upgrading a preview database.
-  db.exec('BEGIN IMMEDIATE')
-  const hasTable = db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?")
-  if (!hasTable.get('card_levels')) {
-    db.exec(`CREATE TABLE card_levels (
-      word TEXT PRIMARY KEY REFERENCES cards(word) ON DELETE CASCADE,
-      level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 4)
-    )`)
-    if (hasTable.get('levels')) {
-      db.exec(`INSERT INTO card_levels (word, level)
-        SELECT word, level FROM levels WHERE learner='Learner 1'`)
-    }
-  }
-  db.exec('COMMIT')
-  const saveLevel = db.prepare(`
-    INSERT INTO card_levels (word, level) VALUES (?, ?)
-    ON CONFLICT(word) DO UPDATE SET level=excluded.level
+  db.exec(`CREATE TABLE IF NOT EXISTS card_progress (
+    word TEXT PRIMARY KEY REFERENCES cards(word) ON DELETE CASCADE,
+    completed INTEGER NOT NULL CHECK(completed BETWEEN 1 AND 4)
+  )`)
+  const startProgress = db.prepare('INSERT OR IGNORE INTO card_progress VALUES (?, 1)')
+  const advance = db.prepare(`
+    UPDATE card_progress SET completed = completed + 1
+    WHERE word = ? AND completed = ?
   `)
+  const progress = db.prepare('SELECT completed FROM card_progress WHERE word = ?')
 
   async function saveProgress(req,res) {
     if (req.method !== 'PUT') return res.writeHead(405).end()
@@ -91,9 +83,15 @@ if (command === 'add' && args.length) {
       const {word, archived, level} = JSON.parse(body)
       if (!valid(word)) return res.writeHead(400).end()
       if (!exists.get(word)) return res.writeHead(404).end()
-      if (req.url === '/levels') {
+      if (req.url === '/completions') {
         if (!Number.isInteger(level) || level < 1 || level > 4) return res.writeHead(400).end()
-        saveLevel.run(word, level)
+        // A retry or a second tab finishing the same exercise earns no extra credit.
+        if (level === 1) startProgress.run(word)
+        else advance.run(word, level - 1)
+        const completed = progress.get(word)?.completed ?? 0
+        if (completed < level) return res.writeHead(409).end()
+        res.setHeader('Content-Type','application/json')
+        return res.end(JSON.stringify({completed}))
       } else {
         if (typeof archived !== 'boolean') return res.writeHead(400).end()
         const change = archived ? archive : restore
@@ -111,7 +109,7 @@ if (command === 'add' && args.length) {
     if (req.headers.host !== '127.0.0.1:'+port && req.headers.host !== 'localhost:'+port) return res.writeHead(403).end()
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Security-Policy',"default-src 'self'; img-src data:; media-src data:; frame-ancestors 'none'")
-    if (['/archive','/levels'].includes(req.url)) return saveProgress(req,res)
+    if (['/archive','/completions'].includes(req.url)) return saveProgress(req,res)
     if (req.url === '/cards' || req.url === '/decks') {
       res.setHeader('Content-Type','application/json')
       const decks = {working: [], archive: []}
@@ -120,7 +118,7 @@ if (command === 'add' && args.length) {
         deck.push(JSON.parse(row.content))
       }
       if (req.url === '/cards') return res.end(JSON.stringify(decks.working))
-      decks.levels = db.prepare('SELECT word, level FROM card_levels').all()
+      decks.progress = db.prepare('SELECT word, completed FROM card_progress').all()
       return res.end(JSON.stringify(decks))
     }
     if (!Object.hasOwn(files,req.url)) return res.writeHead(404).end()

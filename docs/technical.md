@@ -19,11 +19,11 @@ The server binds to `127.0.0.1` and serves the browser app at `/`. The browser l
 
 `PUT /archive` accepts a JSON object with the exact `word` key and a boolean `archived` flag. Use `true` to archive and `false` to restore. Repeating a request is safe. The server returns 204 on success and 404 for missing or pending words.
 
-## Card levels
+## Card progress
 
-SQLite stores one level per card in `card_levels`, keyed by the exact `word`. Cards without a saved level start at Level 1. Reimporting the same word preserves its level. All browsers using the same database share these settings. Reload other open tabs to see changes.
+SQLite stores the number of completed levels per word in `card_progress`. A missing row means zero. Previous manual ratings are separate from earned progress. Reimporting the same word and moving between decks preserve progress. All browsers using this database share progress.
 
-`GET /decks` includes a `levels` array of saved `word` and `level` pairs. Send those two fields as JSON to `PUT /levels` to save a choice. The level must be an integer from 1 to 4. The server returns 204 on success, 400 for invalid values and 404 for missing or pending cards.
+`GET /decks` includes a `progress` array of `word` and `completed` pairs. After a successful practice answer the browser sends the exact `word` and the exercise `level` (1–4) as JSON to `PUT /completions`. The server advances only the next consecutive level and returns the saved count. Duplicate submissions return the existing count. Skipping a level returns 409. Reload other open tabs to see changes.
 
 ## Add cards
 

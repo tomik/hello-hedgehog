@@ -10,7 +10,7 @@ try {
   if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
 } catch { /* Storage may be disabled. Keep the default for this session. */ }
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
-const levels = new Map()
+const progress = new Map()
 let level
 const hints = ['Faint letters and audio', 'Shuffled letters and audio', 'Audio without letter hints', 'Picture and translation only']
 const tooltip = element('span','')
@@ -39,37 +39,40 @@ function attachHint(button) {
 }
 attachHint(transfer)
 
-const icons = hints.map((hint,index)=>{
-  const button = element('button','🦔')
-  const value = index + 1
-  const description = 'Level ' + value + ' · ' + hint
-  button.setAttribute('aria-label',description)
-  attachHint(button)
-  button.onclick = () => changeLevel(value)
-  $('#rating').append(button)
-  return button
+const icons = hints.map(()=>{
+  const icon = element('span','🦔')
+  icon.tabIndex = 0
+  icon.setAttribute('role','img')
+  attachHint(icon)
+  $('#rating').append(icon)
+  return icon
 })
 
 function displayLevel() {
-  level = levels.get(deck[index].word) ?? 1
-  icons.forEach((button,index)=>{
-    button.classList.toggle('dim',index >= level)
-    button.setAttribute('aria-pressed',index + 1 === level)
+  const completed = progress.get(deck[index].word) ?? 0
+  level = Math.min(completed + 1, 4)
+  $('#rating').setAttribute('aria-label',completed + ' of 4 levels completed')
+  icons.forEach((icon,index)=>{
+    const earned = index < completed
+    icon.classList.toggle('dim',!earned)
+    const status = earned ? 'Completed' : index === completed ? 'Next' : 'Upcoming'
+    icon.setAttribute('aria-label',status + ' · Level ' + (index+1) + ' · ' + hints[index])
   })
 }
 
-async function changeLevel(value) {
-  if (saving || value === level) return
+async function completeExercise() {
   const word = deck[index].word
-  if (!await save('/levels',{word,level:value})) return
-  levels.set(word,value)
-  displayLevel()
-  if (practice && !solved) {
-    stop()
-    prepareExercise()
+  const previous = progress.get(word) ?? 0
+  if (previous === 4) return
+  const result = await save('/completions',{word,level})
+  if (result) {
+    progress.set(word,result.completed)
+    displayLevel()
+    $('#hint').textContent = '✓ ' + result.completed + '/4 hedgehogs · Press Enter to continue'
   } else {
-    icons[value-1].focus({preventScroll:true})
+    $('#hint').textContent = 'Correct! Progress unconfirmed. Practice again to retry.'
   }
+  $('#next').focus({preventScroll:true})
 }
 
 function stop(){
@@ -158,6 +161,7 @@ function update(){
   if(done || count===chars.length){
     solved=true
     reveal()
+    completeExercise()
     return
   }
   heading.replaceChildren()
@@ -239,7 +243,7 @@ async function save(path,data) {
     })
     if (!response.ok) throw Error('Save failed')
     $('#result').textContent = ''
-    return true
+    return response.status === 204 ? true : await response.json()
   } catch {
     $('#result').textContent = 'Could not confirm the change. Try again or reload.'
     return
@@ -293,7 +297,7 @@ try{
   const response = await fetch('/decks')
   if (!response.ok) throw Error('Could not load decks')
   decks = await response.json()
-  for (const {word, level} of decks.levels) levels.set(word,level)
+  for (const {word, completed} of decks.progress) progress.set(word,completed)
   if(decks.working.length || decks.archive.length){
     shuffleInPlace(decks.working)
     shuffleInPlace(decks.archive)

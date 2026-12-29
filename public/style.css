@@ -127,12 +127,11 @@ article{position:relative}
   content:"";position:absolute;top:100%;left:var(--pointer);
   transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink)
 }
-#rating button{padding:0;width:38px;height:40px;border:0;background:transparent;font-size:25px;border-radius:9px}
-#rating button.dim{filter:grayscale(1);opacity:.32}
-#rating button:hover{opacity:1;filter:none;background:#f2efff}
-#rating button[aria-pressed=true]{background:#eeebff;box-shadow:inset 0 -3px var(--accent)}
+#rating span{display:grid;place-items:center;cursor:help;padding:0;width:38px;height:40px;border:0;background:transparent;font-size:25px;border-radius:9px}
+#rating span.dim{filter:grayscale(1);opacity:.32}
+#rating span:focus-visible{outline:2px solid var(--accent)}
 @media(max-width:500px){
-  #rating button{width:42px}
+  #rating span{width:42px}
   #deckBar{gap:6px}
   #deckBar select{font-size:14px;padding:8px 4px}
 }

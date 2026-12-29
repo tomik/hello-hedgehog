@@ -28,9 +28,17 @@ The game remembers which deck each card belongs to across sessions. New vocabula
 
 ## How well do you know each card?
 
-Every card starts at **Level 1**. You decide when to raise or lower the level of each card. Completing a card, archiving it or restoring it preserves your choice.
+Each card starts with **zero hedgehogs**. The four icons at the bottom right show your progress. Finishing a practice level colors in one hedgehog. The full card appears so you can review it. The next time you practice that card, you get the next set of clues.
 
-The four hedgehogs in the bottom-right corner show the level. Count the colored ones. For example, select the third hedgehog for Level 3 or the first to return to Level 1. You can change the level while typing. The clues update immediately and you keep the letters you’ve entered.
+| Hedgehogs earned | Next practice |
+| --- | --- |
+| 0 | Level 1 · Faint letters and audio |
+| 1 | Level 2 · Shuffled letters and audio |
+| 2 | Level 3 · Audio without letter hints |
+| 3 | Level 4 · Picture and translation only |
+| 4 | All levels complete. Keep practicing at Level 4 or archive the card. |
+
+You can correct mistakes and still earn the hedgehog. Browsing, skipping, archiving and restoring a card preserve its progress.
 
 Hover over an icon or focus it with the keyboard. A tooltip points to that icon and describes its clues or its archive action. Press Escape to dismiss it.
 
