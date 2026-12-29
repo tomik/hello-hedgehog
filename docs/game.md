@@ -82,9 +82,4 @@ Choose **Practice again** to repeat the current card without moving through the 
 
 ### Accents
 
-In Practice, select **Strict** or **Simple** above the card. The purple button shows the active setting. You can switch mid-answer and keep typing where you left off.
-
-- **Strict** is the default. Type every accent exactly as it appears in French.
-- **Simple** also accepts the plain letter. For example, typing e for é fills the box with é. A different accent, such as è, still counts as a mistake.
-
-The answer and shuffled boxes always use the original French spelling. The browser remembers your accent setting when local storage is available.
+At every level, you can type the accented letter or its plain equivalent. For example, typing **e** for **é** fills the box with **é**. A different accent, such as **è**, still counts as a mistake. The answer and shuffled letters always show the original French spelling.

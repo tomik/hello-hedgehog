@@ -1,13 +1,8 @@
 import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), heading = $('.heading h1')
-const accentButtons = document.querySelectorAll('#accents button')
-let accentMode = 'strict'
 const transfer = $('#transfer')
 let saving = false
-try {
-  if(localStorage.getItem('accentMode')==='simple') accentMode='simple'
-} catch { /* Storage may be disabled. Keep the default for this session. */ }
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
 const progress = new Map()
 let level
@@ -149,7 +144,7 @@ function renderBoxes(row,chars,count){
 function update(){
   if(solved || !practice) return
   const word=deck[index].word
-  const {count,error,done}=check(word,answer.value,accentMode)
+  const {count,error,done}=check(word,answer.value)
   const chars=letters(word)
   const prefix=chars.slice(0,count)
   // Keep only accepted graphemes, including the original French accents.
@@ -179,7 +174,6 @@ function show(){
   }
   const card = deck[index]
   displayLevel()
-  $('#settings').hidden=!practice
   $('#again').hidden=!practice
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
   $('progress').max=deck.length
@@ -252,24 +246,6 @@ answer.onkeydown=e=>{
 }
 answer.oninput=e=>{if(!e.isComposing) update()}
 answer.oncompositionend=()=>{if(!solved) update()}
-function displayAccentMode(){
-  for (const button of accentButtons) {
-    button.setAttribute('aria-pressed', button.value === accentMode)
-  }
-}
-displayAccentMode()
-for (const button of accentButtons) {
-  button.onclick = () => {
-    accentMode = button.value
-    displayAccentMode()
-    try { localStorage.setItem('accentMode',accentMode) } catch { /* Session only */ }
-    if (practice && !solved) {
-      update()
-      answer.focus({preventScroll:true})
-    }
-  }
-}
-
 function openMode(isPractice) {
   practice = isPractice
   $('#home').hidden = true

@@ -22,22 +22,6 @@ strong{font-size:15px;white-space:nowrap}
 progress{flex:1;min-width:20px;height:7px;border:0;border-radius:6px;overflow:hidden;accent-color:var(--accent)}
 progress::-webkit-progress-bar{background:#e5e4f2}
 progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
-#settings,#accents{display:flex;align-items:center}
-#settings{gap:12px}
-#accentLabel{color:#62647d;font-size:14px;font-weight:600}
-#accents{padding:4px;gap:3px;background:#e9e8f4;border-radius:14px}
-#accents button{
-  background:transparent;border:none;border-radius:10px;padding:8px 13px;
-  color:#51536d;font-size:14px;gap:8px;min-height:36px
-}
-#accents button:hover{background:#ffffff80}
-#accents button[aria-pressed=true]{background:var(--accent);color:white;box-shadow:0 2px 5px #29206a26}
-#accents span{font-size:15px;font-weight:500;white-space:nowrap}
-@media(max-width:560px){
-  .strip{flex-wrap:wrap}
-  #settings{width:100%;justify-content:space-between;gap:6px}
-  #accents button{padding:8px 10px;gap:6px}
-}
 article{border-radius:26px;background:white;box-shadow:0 10px 36px #2723550c,0 1px 4px #27235512;display:grid;grid-template-columns:45% 55%;overflow:hidden;min-height:480px}
 html{scrollbar-gutter:stable}
 article img{width:100%;height:clamp(480px,48vw,540px);object-fit:cover;align-self:start}

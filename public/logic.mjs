@@ -1,6 +1,6 @@
 const split = new Intl.Segmenter('fr',{granularity:'grapheme'})
 export const letters = text => Array.from(split.segment(text.normalize()), part=>part.segment)
-export function check(word, input, mode='strict') {
+export function check(word, input, mode='simple') {
   const target = letters(word)
   const typed = letters(input.replaceAll('’',"'").toLowerCase())
   let count = 0

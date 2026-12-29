@@ -10,7 +10,7 @@ test('only a complete match succeeds',()=>{
 })
 test('accent normalization, apostrophes and spaces',()=>{
   assert.equal(check("é’x y","E\u0301'x y").done,true)
-  assert.equal(check("é’x y","e'x y").done,false)
+  assert.equal(check("é’x y","e'x y").done,true)
   assert.equal(check("é’x y","é'xy").done,false)
 })
 test('shuffle keeps spaces and shuffles each word separately',()=>{
@@ -33,7 +33,7 @@ test('simple accepts plain letters or correct accents, strict requires accents',
   const target='àâçéèêëîïôùûüÿ'
   const plain='aaceeeeiiouuuy'
   assert.equal(check(target,plain,'strict').done,false)
-  assert.equal(check(target,plain.toUpperCase(),'simple').done,true)
+  assert.equal(check(target,plain.toUpperCase()).done,true)
   assert.equal(check(target,target,'simple').done,true)
   assert.equal(check('é','è','simple').done,false)
   assert.equal(check('ç x','cx','simple').done,false)
