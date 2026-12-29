@@ -4,7 +4,7 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 
 ## Home
 
-Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. To switch modes, select **Home** beside the deck menu and choose the other activity. This stops playback and clears any unfinished answer. Your current deck and position are remembered until you reload the page.
+Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. To return from either mode, press **Escape** or select **Home** beside the deck menu. Escape also works while typing. This stops playback and clears any unfinished answer. Your current deck and position are remembered until you reload the page.
 
 ## Languages
 
@@ -46,7 +46,7 @@ Finish a level to earn one hedgehog and reveal the full card for review. The gam
 
 You can correct mistakes and still earn the hedgehog. Browsing, skipping, archiving and restoring a card preserve its progress.
 
-Hover over an icon or focus it with the keyboard. A tooltip points to that icon and describes its clues or its archive action. Press Escape to dismiss it.
+Hover over an icon or focus it with the keyboard. A tooltip points to that icon and describes its clues or its archive action.
 
 ## Card order
 

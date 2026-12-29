@@ -33,9 +33,6 @@ function attachHint(button) {
     tooltip.style.setProperty('--pointer', (center - left) + 'px')
   }
   button.onmouseleave = button.onblur = () => { tooltip.hidden = true }
-  button.onkeydown = event => {
-    if (event.key === 'Escape') tooltip.hidden = true
-  }
 }
 attachHint(transfer)
 
@@ -292,7 +289,7 @@ function openMode(isPractice) {
 
 $('#startBrowse').onclick = () => openMode(false)
 $('#startPractice').onclick = () => openMode(true)
-$('#backHome').onclick = () => {
+function goHome() {
   stop()
   $('#message').hidden = true
   $('#result').textContent = ''
@@ -301,13 +298,20 @@ $('#backHome').onclick = () => {
   $(practice ? '#startPractice' : '#startBrowse').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
+$('#backHome').onclick = goHome
 $('#prev').onclick=()=>move(-1)
 $('#again').onclick=show
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
+  if ($('#lesson').hidden || saving || e.isComposing) return
+  if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    goHome()
+    return
+  }
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
-  if($('#lesson').hidden || saving || !deck?.length || e.target===collection || e.target===accents) return
-  if(e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+  if(!deck?.length || e.target===collection || e.target===accents) return
   e.preventDefault()
   move(e.key==='ArrowRight' ? 1 : -1)
 }
