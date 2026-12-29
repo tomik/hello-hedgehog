@@ -20,13 +20,15 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 
 The game opens on your **Working deck**, which holds the vocabulary you’re learning. Use the deck menu above the card to see how many cards are in each deck and switch between them.
 
-When you’ve learned a word or phrase, choose **Archive** on the full card. In Browse you can do this immediately. In Practice the button appears after you finish typing the answer. The card moves to the archive and the game advances to the next working card.
+When you’ve learned a word or phrase, choose **Archive** on the full card. In Browse you can do this immediately. In Practice the button appears after you type the correct answer. The game removes the card from both Browse and Practice in the working deck, updates the counts and advances to the next working card.
 
 You can browse or practice archived cards. Choose **Restore to working deck** on a full card to study it again in the working deck. If you archive your last working card, use the deck menu to open the archive.
 
+The game remembers which deck each card belongs to across sessions. New vocabulary starts in the working deck. Updating an archived card keeps it in the archive.
+
 ## Card order
 
-The game shuffles the deck each time you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card once before repeating the sequence. **Previous** takes you back through the same sequence.
+The game shuffles each deck independently when you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card in the selected deck once before repeating the sequence. **Previous** takes you back through the same sequence.
 
 ## 1. Browsing
 
