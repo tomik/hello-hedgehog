@@ -2,12 +2,12 @@
 [hidden]{display:none!important}
 :root{--ink:#202240;--accent:#5948d9;--line:#e6e5ee;--green:#10774d}
 body{margin:0;background:#f7f7fc;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit;color:inherit}
-button,select{cursor:pointer;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 20px;font-size:15px;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 20px;font-size:15px;font-weight:600}
 button,header,.brand,.language,.strip,.heading,footer,aside,.example{display:flex;align-items:center;gap:10px}
 button{justify-content:center;transition:background .15s,transform .15s}
 button:hover{background:#eeecff;transform:translateY(-1px)}
-button:focus-visible,select:focus-visible{outline:3px solid #9891f7}
+button:focus-visible{outline:3px solid #9891f7}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header{height:88px;padding:0 6%;background:white;border-bottom:1px solid var(--line);justify-content:space-between}
 .brand{font-size:27px;font-weight:800;letter-spacing:-1.3px;gap:14px}
@@ -22,12 +22,21 @@ strong{font-size:15px;white-space:nowrap}
 progress{flex:1;min-width:20px;height:7px;border:0;border-radius:6px;overflow:hidden;accent-color:var(--accent)}
 progress::-webkit-progress-bar{background:#e5e4f2}
 progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
-select{padding:9px}
-#settings{display:flex;gap:8px}
-@media(max-width:760px){
+#settings,#accents{display:flex;align-items:center}
+#settings{gap:12px}
+#accentLabel{color:#62647d;font-size:14px;font-weight:600}
+#accents{padding:4px;gap:3px;background:#e9e8f4;border-radius:14px}
+#accents button{
+  background:transparent;border:none;border-radius:10px;padding:8px 13px;
+  color:#51536d;font-size:14px;gap:8px;min-height:36px
+}
+#accents button:hover{background:#ffffff80}
+#accents button[aria-pressed=true]{background:var(--accent);color:white;box-shadow:0 2px 5px #29206a26}
+#accents span{font-size:15px;font-weight:500;white-space:nowrap}
+@media(max-width:560px){
   .strip{flex-wrap:wrap}
-
-  #settings select{min-width:0;font-size:14px;padding:9px 5px}
+  #settings{width:100%;justify-content:space-between;gap:6px}
+  #accents button{padding:8px 10px;gap:6px}
 }
 article{border-radius:26px;background:white;box-shadow:0 10px 36px #2723550c,0 1px 4px #27235512;display:grid;grid-template-columns:45% 55%;overflow:hidden;min-height:480px}
 html{scrollbar-gutter:stable}

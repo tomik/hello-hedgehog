@@ -1,11 +1,12 @@
 import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), heading = $('.heading h1')
-const accents = $('#accents')
+const accentButtons = document.querySelectorAll('#accents button')
+let accentMode = 'strict'
 const transfer = $('#transfer')
 let saving = false
 try {
-  if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
+  if(localStorage.getItem('accentMode')==='simple') accentMode='simple'
 } catch { /* Storage may be disabled. Keep the default for this session. */ }
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
 const progress = new Map()
@@ -148,7 +149,7 @@ function renderBoxes(row,chars,count){
 function update(){
   if(solved || !practice) return
   const word=deck[index].word
-  const {count,error,done}=check(word,answer.value,accents.value)
+  const {count,error,done}=check(word,answer.value,accentMode)
   const chars=letters(word)
   const prefix=chars.slice(0,count)
   // Keep only accepted graphemes, including the original French accents.
@@ -251,13 +252,24 @@ answer.onkeydown=e=>{
 }
 answer.oninput=e=>{if(!e.isComposing) update()}
 answer.oncompositionend=()=>{if(!solved) update()}
-accents.onchange=()=>{
-  try { localStorage.setItem('accentMode',accents.value) } catch { /* Session only */ }
-  if(practice && !solved){
-    update()
-    if(!solved) answer.focus()
+function displayAccentMode(){
+  for (const button of accentButtons) {
+    button.setAttribute('aria-pressed', button.value === accentMode)
   }
 }
+displayAccentMode()
+for (const button of accentButtons) {
+  button.onclick = () => {
+    accentMode = button.value
+    displayAccentMode()
+    try { localStorage.setItem('accentMode',accentMode) } catch { /* Session only */ }
+    if (practice && !solved) {
+      update()
+      answer.focus({preventScroll:true})
+    }
+  }
+}
+
 function openMode(isPractice) {
   practice = isPractice
   $('#home').hidden = true
@@ -291,7 +303,7 @@ document.onkeydown=e=>{
     return
   }
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
-  if(!deck?.length || e.target===accents) return
+  if(!deck?.length) return
   e.preventDefault()
   move(e.key==='ArrowRight' ? 1 : -1)
 }
