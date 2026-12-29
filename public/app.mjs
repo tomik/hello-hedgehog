@@ -138,6 +138,7 @@ function show(){
   $('#deck').hidden = !deck.length
   $('#message').hidden = !!deck.length
   if (!deck.length) {
+    transfer.hidden = true
     $('#message').textContent = 'Your working deck is empty. Add new vocabulary to continue.'
     $('#backHome').focus()
     return
@@ -246,6 +247,11 @@ document.onkeydown=e=>{
   if (e.key === 'Escape') {
     e.preventDefault()
     goHome()
+    return
+  }
+  if (e.key === 'Delete' && !transfer.hidden) {
+    e.preventDefault()
+    if (!e.repeat) transfer.click()
     return
   }
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return

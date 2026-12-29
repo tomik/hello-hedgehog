@@ -107,7 +107,7 @@ if (command === 'add' && args.length) {
     }
   }
 
-  const files = {'/':'index.html','/app.mjs':'app.mjs','/logic.mjs':'logic.mjs','/style.css':'style.css','/progress.png':'progress.png','/archive.png':'archive.png'}
+  const files = {'/':'index.html','/app.mjs':'app.mjs','/logic.mjs':'logic.mjs','/style.css':'style.css','/progress.png':'progress.png'}
   const port = Number(process.env.PORT || 3000)
   createServer((req,res)=>{
     if (req.headers.host !== '127.0.0.1:'+port && req.headers.host !== 'localhost:'+port) return res.writeHead(403).end()

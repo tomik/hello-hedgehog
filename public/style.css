@@ -48,6 +48,20 @@ footer{margin-top:26px;justify-content:space-between}
 .backward,.forward{display:flex;gap:10px}
 .forward{margin-left:auto}
 footer button{min-height:48px}
+footer:has(#transfer[hidden]) #archiveHint{display:none}
+footer:has(#transfer:not([hidden])){flex-wrap:wrap}
+footer:has(#transfer:not([hidden])) .hints{order:3;flex:0 0 100%}
+@media(min-width:641px) and (max-width:820px){
+  footer:has(#transfer:not([hidden])) #backHome span{display:none}
+  footer:has(#transfer:not([hidden])) button{padding:0 10px;gap:6px;font-size:14px}
+  footer:has(#transfer:not([hidden])) :is(#prev,#next){width:112px}
+}
+@media(max-width:640px){
+  footer:has(#transfer:not([hidden])) :is(#prev,#next,#again,#backHome){width:44px;padding:0}
+  footer:has(#transfer:not([hidden])) :is(#prev,#next,#again) span{display:none}
+  footer:has(#transfer:not([hidden])) #again svg{display:block}
+  #transfer{padding:0 7px;gap:4px;font-size:14px}
+}
 #again{color:var(--accent)}
 #prev,#next{width:144px;height:48px;padding:0 12px}
 #prev svg{transform:rotate(180deg)}
@@ -92,7 +106,7 @@ h1.typing{display:none}
 }
 @media(max-width:500px){
   footer{gap:5px}
-  footer:has(#again:not([hidden])) :is(#prev,#next){width:56px}
+  footer:has(#again:not([hidden])):has(#transfer[hidden]) :is(#prev,#next){width:56px}
   footer:has(#again:not([hidden])) :is(#prev,#next) span{display:none}
   footer #backHome{padding:10px}
   .backward,.forward{gap:6px}
@@ -112,11 +126,10 @@ h1.typing{display:none}
 article{position:relative}
 .actions{--icon-width:70px;--icon-height:84px;position:absolute;right:20px;top:20px;display:grid;justify-items:center;gap:6px;z-index:1}
 .summary{padding-right:70px;min-height:74px}
-.actions:has(#transfer:not([hidden])) + .summary{min-height:118px}
 #rating{position:relative;cursor:help;z-index:1}
 #rating svg{display:block;width:var(--icon-width);height:var(--icon-height);overflow:hidden}
 #rating:focus-visible{outline:2px solid var(--accent);border-radius:12px}
-.actions :is(#rating,#transfer):is(:hover,:focus-visible)::after{
+#rating:is(:hover,:focus-visible)::after{
   content:attr(aria-label);position:absolute;top:100%;right:0;
   width:max-content;max-width:min(270px,75vw);padding:8px 12px;
   background:var(--ink);color:white;border-radius:9px;font-size:13px;
@@ -127,14 +140,6 @@ article{position:relative}
   .summary{padding-right:58px}
   .heading{gap:10px;flex-wrap:wrap}
 }
-#transfer{
-  position:relative;width:var(--icon-width);height:44px;padding:0;border:0;background:transparent
-}
-#transfer::before{
-  content:"";width:100%;height:calc(var(--icon-height) / 2);
-  background:url('/archive.png') center / 108% 120% no-repeat
-}
-#transfer:is(:hover,:focus-visible)::before{filter:drop-shadow(0 2px 3px #71432d44)}
 #home{text-align:center;max-width:820px;margin:0 auto}
 .mascot{display:block;width:220px;height:auto;margin:0 auto 15px;stroke:none}
 #home p{font-size:19px;color:#686a82;margin:10px 0 36px}
