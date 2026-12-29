@@ -58,6 +58,8 @@ The full card appears and the game plays the word or phrase aloud. Use the speak
 
 The goal is to recall and type the word or phrase. Speaking practice is planned for a later version.
 
+Choose **Practice again** to repeat the current card without moving through the deck. During typing, this clears your answer and restarts the same level. After a correct answer, it starts the next level you’ve earned. Once you have four hedgehogs, it repeats Level 4.
+
 ### Rules for all levels
 
 - Every card starts with its image and translation. Your level for this card determines which other clues you get.

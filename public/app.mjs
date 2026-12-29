@@ -192,6 +192,7 @@ function show(){
   const card = deck[index]
   displayLevel()
   $('#settings').hidden=!practice
+  $('#again').hidden=!practice
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
   $('progress').max=deck.length
   $('progress').value=index+1
@@ -287,6 +288,7 @@ accents.onchange=()=>{
 $('#browse').onclick=()=>{if(!deck) return;practice=false;show()}
 $('#practice').onclick=()=>{if(!deck) return;practice=true;show()}
 $('#prev').onclick=()=>move(-1)
+$('#again').onclick=show
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
