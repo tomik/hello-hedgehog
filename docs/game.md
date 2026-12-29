@@ -24,7 +24,7 @@ Choose **Browse** to explore full cards or **Practice** to type answers. The fir
 
 Browse and Practice both use the **working deck**, which holds the vocabulary you’re learning.
 
-Complete Level 4 to unlock **Archive**. On the full card, select the green box with the downward arrow directly below the graduation hedgehog. It appears after your final correct answer and when you browse a completed card. Archiving removes the card from both modes and advances to the next working card.
+Complete Level 4 to unlock **Archive**. On the full card, select the golden box with the purple downward arrow directly below the graduation hedgehog. It appears after your final correct answer and when you browse a completed card. Archiving removes the card from both modes and advances to the next working card.
 
 The game remembers which deck each card belongs to across sessions. New vocabulary starts in the working deck. Updating an archived card keeps it in the archive.
 
