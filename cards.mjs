@@ -94,6 +94,10 @@ if (command === 'add' && args.length) {
         return res.end(JSON.stringify({completed}))
       } else {
         if (typeof archived !== 'boolean') return res.writeHead(400).end()
+        if (archived && progress.get(word)?.completed !== 4) {
+          const alreadyArchived = db.prepare('SELECT 1 FROM archive WHERE word=?').get(word)
+          if (!alreadyArchived) return res.writeHead(409).end()
+        }
         const change = archived ? archive : restore
         change.run(word)
       }

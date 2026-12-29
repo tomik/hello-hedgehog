@@ -7,34 +7,12 @@ let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
 const progress = new Map()
 let level
 const hints = ['Faint letters and audio', 'Shuffled letters and audio', 'Audio without letter hints', 'Picture and translation only']
-const tooltip = element('span','')
-tooltip.id = 'levelHint'
-tooltip.hidden = true
-tooltip.setAttribute('aria-hidden','true')
-$('.actions').append(tooltip)
-function attachHint(button) {
-  button.onmouseenter = button.onfocus = () => {
-    tooltip.textContent = button.getAttribute('aria-label')
-    tooltip.hidden = false
-    const row = tooltip.parentElement.getBoundingClientRect()
-    const icon = button.getBoundingClientRect()
-    const card = $('article').getBoundingClientRect()
-    const center = icon.left + icon.width / 2
-    const left = Math.max(card.left + 10, Math.min(
-      center - tooltip.offsetWidth / 2, card.right - tooltip.offsetWidth - 10
-    ))
-    tooltip.style.setProperty('--hint-left', (left - row.left) + 'px')
-    tooltip.style.setProperty('--pointer', (center - left) + 'px')
-  }
-  button.onmouseleave = button.onblur = () => { tooltip.hidden = true }
-}
-attachHint(transfer)
-
 // Horizontal bounds of the five illustrations in progress.png.
 const spriteEdges = [0, 434, 862, 1298, 1724, 2172]
 const rating = $('#rating')
 function displayLevel() {
   const completed = progress.get(deck[index].word) ?? 0
+  transfer.hidden = completed !== 4 || (practice && !solved)
   level = Math.min(completed + 1, 4)
   const left = spriteEdges[completed]
   const width = spriteEdges[completed+1] - left
@@ -94,7 +72,6 @@ function reveal(){
   $('#listen').hidden=false
   $('#exercise').hidden=true
   $('#details').hidden=false
-  transfer.hidden=false
   $('#examples').replaceChildren()
   for (const example of card.examples){
     const row=element('div','')
@@ -144,6 +121,7 @@ function update(){
   answer.value=prefix.join('')
   if(done || count===chars.length){
     solved=true
+    displayLevel()
     reveal()
     completeExercise()
     return
@@ -159,13 +137,13 @@ function show(){
   stop()
   $('#deck').hidden = !deck.length
   $('#message').hidden = !!deck.length
-  tooltip.hidden = true
   if (!deck.length) {
     $('#message').textContent = 'Your working deck is empty. Add new vocabulary to continue.'
     $('#backHome').focus()
     return
   }
   const card = deck[index]
+  solved=false
   displayLevel()
   $('#again').hidden=!practice
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
@@ -179,7 +157,6 @@ function show(){
   }
   $('#hint').className=''
   $('#hint').textContent=practice?'Type to reveal the answer':'Use ← and → to switch cards'
-  solved=false
   if(!practice) return reveal()
   answer.value=''
   prepareExercise()
@@ -187,7 +164,6 @@ function show(){
 
 function prepareExercise(){
   const card = deck[index]
-  transfer.hidden=true
   pool=level===2 ? shuffle(card.word) : []
   heading.className='typing'
   $('#details').hidden=true
@@ -222,6 +198,7 @@ async function save(path,data) {
 transfer.onclick = async () => {
   if (saving || !deck.length || (practice && !solved)) return
   const card = deck[index]
+  if (progress.get(card.word) !== 4) return
   if (!await save('/archive',{word:card.word, archived:true})) return
   deck.splice(index,1)
   if (index >= deck.length) index = 0

@@ -17,7 +17,7 @@ On a Mac with the ChatGPT desktop app, if node is missing from your terminal, yo
 
 The server binds to `127.0.0.1` and serves the browser app at `/`. The browser loads `GET /decks` on page load. It returns `working` and `archive` arrays of complete cards in database row order, including their media. `GET /cards` returns the working array alone.
 
-`PUT /archive` accepts a JSON object with the exact `word` key and a boolean `archived` flag. Use `true` to archive and `false` to restore. Repeating a request is safe. The server returns 204 on success and 404 for missing or pending words.
+`PUT /archive` accepts a JSON object with the exact `word` key and a boolean `archived` flag. Use `true` to archive and `false` to restore. Archiving a working card requires four completed levels. Earlier attempts return 409. Repeating a request is safe. The server returns 204 on success and 404 for missing or pending words.
 
 ## Card progress
 
