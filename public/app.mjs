@@ -1,6 +1,6 @@
 import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
-const answer = $('#answer'), level = $('#level'), heading = $('h1')
+const answer = $('#answer'), learner = $('#learner'), heading = $('h1')
 const accents = $('#accents')
 const collection = $('#collection')
 const transfer = $('#transfer')
@@ -10,6 +10,68 @@ try {
   if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
 } catch { /* Storage may be disabled. Keep the default for this session. */ }
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
+const profiles = new Map()
+let activeLearner, level
+const hints = ['Copy the letters', 'Unscramble each word', 'Listen and recall', 'Recall without audio']
+const icons = hints.map((hint,index)=>{
+  const button = element('button','🦔')
+  const value = index + 1
+  button.title = 'Level ' + value + ' — ' + hint
+  button.setAttribute('aria-label',button.title)
+  button.onclick = () => changeLevel(value)
+  $('#rating').append(button)
+  return button
+})
+
+function displayLevel() {
+  level = profiles.get(activeLearner).get(deck[index].word) ?? 1
+  $('#level').textContent = 'Level ' + level
+  icons.forEach((button,index)=>{
+    button.classList.toggle('dim',index >= level)
+    button.setAttribute('aria-pressed',index + 1 === level)
+  })
+}
+
+async function changeLevel(value) {
+  if (saving || value === level) return
+  const word = deck[index].word
+  if (!await save('/levels',{learner:activeLearner,word,level:value})) return
+  profiles.get(activeLearner).set(word,value)
+  displayLevel()
+  if (practice && !solved) {
+    stop()
+    prepareExercise()
+  } else {
+    icons[value-1].focus({preventScroll:true})
+  }
+}
+
+function addProfile(name) {
+  profiles.set(name,new Map())
+  learner.add(new Option(name,name))
+}
+
+learner.onchange = async () => {
+  let name = learner.value
+  if (!name) {
+    learner.value = activeLearner
+    name = window.prompt('New learner name (up to 40 characters)')?.trim()
+    if (!name) return
+    if (name.length > 40 || profiles.has(name)) {
+      $('#result').textContent = 'Use a unique name up to 40 characters long.'
+      return
+    }
+    if (!await save('/learners',{learner:name})) return
+    learner.remove(learner.length-1)
+    addProfile(name)
+    learner.add(new Option('+ Add learner',''))
+  }
+  activeLearner = learner.value = name
+  try { localStorage.setItem('learner',name) } catch { /* Session only */ }
+  $('#result').textContent = ''
+  show()
+}
+
 function stop(){
   generation++
   audio?.pause()
@@ -45,6 +107,7 @@ function reveal(){
   $('#listen').hidden=false
   $('#exercise').hidden=true
   $('#details').hidden=false
+  transfer.hidden=false
   $('#examples').replaceChildren()
   for (const example of card.examples){
     const row=element('div','')
@@ -76,8 +139,8 @@ function renderBoxes(row,chars,count){
       group=element('span','')
       row.append(group)
     }
-    const showLetter = count===undefined || i<count || level.selectedIndex===0 ||
-      (level.selectedIndex===1 && isSeparator(char))
+    const showLetter = count===undefined || i<count || level===1 ||
+      (level===2 && isSeparator(char))
     const box=element('span',char===' ' ? '␣' : showLetter ? char : '')
     if(i<count) box.className='filled'
     if(i===count) box.className='current'
@@ -99,7 +162,7 @@ function update(){
   }
   heading.replaceChildren()
   const tiles = $('#tiles')
-  tiles.hidden = level.selectedIndex !== 1
+  tiles.hidden = level !== 2
   if(!tiles.hidden) renderBoxes(tiles,remaining(pool,prefix))
   renderBoxes($('#boxes'),chars,count)
   $('#feedback').textContent=error ? 'Try again.' : chars[count]===' ' ? 'Press space' : ''
@@ -121,6 +184,7 @@ function show(){
     return
   }
   const card = deck[index]
+  displayLevel()
   $('#settings').hidden=!practice
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
   $('progress').max=deck.length
@@ -135,15 +199,21 @@ function show(){
   $('#hint').textContent=practice?'Type to reveal the answer':'Use ← and → to switch cards'
   solved=false
   if(!practice) return reveal()
-  pool=level.selectedIndex===1 ? shuffle(card.word) : []
+  answer.value=''
+  prepareExercise()
+}
+
+function prepareExercise(){
+  const card = deck[index]
+  transfer.hidden=true
+  pool=level===2 ? shuffle(card.word) : []
   heading.className='typing'
   $('#details').hidden=true
   $('#exercise').hidden=false
-  $('#listen').hidden=level.selectedIndex===3
-  answer.value=''
+  $('#listen').hidden=level===4
   update()
   answer.focus()
-  if(level.selectedIndex!==3) play(card)
+  if(level!==4) play(card)
 }
 collection.onchange = () => {
   const previous = collection.value === 'working' ? 'archive' : 'working'
@@ -154,29 +224,35 @@ collection.onchange = () => {
   show()
 }
 
-transfer.onclick = async () => {
-  if (saving || !deck.length || (practice && !solved)) return
-  const card = deck[index]
-  const archived = collection.value === 'working'
+async function save(path,data) {
   saving = true
   $('main').inert = true
   $('nav').inert = true
   try {
-    const response = await fetch('/archive', {
+    const response = await fetch(path, {
       method: 'PUT',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({word: card.word, archived}),
+      body: JSON.stringify(data),
       signal: AbortSignal.timeout(10000)
     })
-    if (!response.ok) throw Error('Could not move card')
+    if (!response.ok) throw Error('Save failed')
+    $('#result').textContent = ''
+    return true
   } catch {
-    $('#result').textContent = 'Could not confirm the move. Try again or reload.'
+    $('#result').textContent = 'Could not confirm the change. Try again or reload.'
     return
   } finally {
     saving = false
     $('main').inert = false
     $('nav').inert = false
   }
+}
+
+transfer.onclick = async () => {
+  if (saving || !deck.length || (practice && !solved)) return
+  const card = deck[index]
+  const archived = collection.value === 'working'
+  if (!await save('/archive',{word:card.word,archived})) return
   deck.splice(index,1)
   const destination = archived ? decks.archive : decks.working
   destination.push(card)
@@ -195,7 +271,6 @@ answer.onkeydown=e=>{
 }
 answer.oninput=e=>{if(!e.isComposing) update()}
 answer.oncompositionend=()=>{if(!solved) update()}
-level.onchange=show
 accents.onchange=()=>{
   try { localStorage.setItem('accentMode',accents.value) } catch { /* Session only */ }
   if(practice && !solved){
@@ -208,7 +283,7 @@ $('#practice').onclick=()=>{if(!deck) return;practice=true;show()}
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
-  if(saving || !deck?.length || e.target===collection || e.target===accents || e.target===level || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
+  if(saving || !deck?.length || e.target===collection || e.target===accents || e.target===learner || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
   if(e.key==='ArrowRight') move(1)
   if(e.key==='ArrowLeft') move(-1)
 }
@@ -216,6 +291,15 @@ try{
   const response = await fetch('/decks')
   if (!response.ok) throw Error('Could not load decks')
   decks = await response.json()
+  decks.learners.forEach(addProfile)
+  learner.add(new Option('+ Add learner',''))
+  activeLearner = decks.learners[0]
+  try {
+    const saved = localStorage.getItem('learner')
+    if (profiles.has(saved)) activeLearner = saved
+  } catch { /* Session only */ }
+  learner.value = activeLearner
+  for (const row of decks.levels) profiles.get(row.learner).set(row.word,row.level)
   if(decks.working.length || decks.archive.length){
     shuffleInPlace(decks.working)
     shuffleInPlace(decks.archive)

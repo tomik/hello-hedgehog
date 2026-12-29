@@ -26,6 +26,14 @@ You can browse or practice archived cards. Choose **Restore to working deck** on
 
 The game remembers which deck each card belongs to across sessions. New vocabulary starts in the working deck. Updating an archived card keeps it in the archive.
 
+## How well do you know each card?
+
+Every card starts at **Level 1** for each learner. Choose your name from the menu next to the deck selector, or choose **+ Add learner** to create a local profile. Learners share the working deck and archive. Each learner has their own card levels.
+
+The colored hedgehogs show your level. Select the third hedgehog to set Level 3, for example. Choose a higher level when you need fewer clues or a lower one when you want more help. Only you change the level. Completing a card leaves its level in place.
+
+On a full card, the hedgehogs are beside the archive controls. You can also adjust the level while typing. The clues change immediately and you keep the letters you’ve entered. The game remembers your level when you archive or restore the card.
+
 ## Card order
 
 The game shuffles each deck independently when you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card in the selected deck once before repeating the sequence. **Previous** takes you back through the same sequence.
@@ -40,25 +48,25 @@ The goal is to recall and type the word or phrase. Speaking practice is planned 
 
 ### Rules for all levels
 
-- Every card starts with its image and translation. The difficulty level determines which other clues you get.
+- Every card starts with its image and translation. Your level for this card determines which other clues you get.
 - Each character has a box. The purple outline marks the next box. A correct character appears in green and the outline moves forward.
 - An incorrect character never appears. The current box stays highlighted so you can try again immediately. Backspace removes the last accepted character.
 - Type spaces where you see ␣. Punctuation counts. Uppercase and lowercase letters match, and either a straight or curly apostrophe works.
 - When you finish the word or phrase, the game shows the full card as in Browse and plays its pronunciation. Press Enter to continue. You can also skip a card using the navigation buttons.
 
-### Difficulty levels
+### Clues at each level
 
-**Beginner** — You hear the pronunciation and see the word or phrase in faint letters inside the boxes. As you type, each correct letter turns green.
+**Level 1** — You hear the pronunciation and see the word or phrase in faint letters inside the boxes. As you type, each correct letter turns green.
 
-**Lower intermediate** — You hear the pronunciation and see a row of boxes above the answer. The game shuffles each group of letters between spaces and hyphens separately. Spaces (␣) and hyphens stay visible in both rows. Type them when their boxes are highlighted. Typing a correct letter clears one matching box in the current group. Backspace restores it.
+**Level 2** — You hear the pronunciation and see a row of boxes above the answer. The game shuffles each group of letters between spaces and hyphens separately. Spaces (␣) and hyphens stay visible in both rows. Type them when their boxes are highlighted. Typing a correct letter clears one matching box in the current group. Backspace restores it.
 
-**Intermediate** — You hear the pronunciation. The boxes give you the length and spacing of the answer, with no letter hints.
+**Level 3** — You hear the pronunciation. The boxes give you the length and spacing of the answer, with no letter hints.
 
-**Advanced** — You recall the word or phrase from the image and translation. The boxes show the length and spacing. You hear the pronunciation only after completing the answer.
+**Level 4** — You recall the word or phrase from the image and translation. The boxes show the length and spacing. You hear the pronunciation only after completing the answer.
 
 ### Accents
 
-You can switch between two spelling modes at any difficulty.
+You can switch between two spelling modes at any level.
 
 - **Strict accents** is the default. Type every accent exactly as it appears in French.
 - **Simple** also accepts the plain letter. For example, typing e for é fills the box with é. A different accent, such as è, still counts as a mistake.

@@ -19,13 +19,13 @@
 <option value="working">Working deck</option>
 <option value="archive">Archive</option>
 </select>
-<span id="result" role="status"></span>
+<select id="learner" aria-label="Learner profile"></select>
 </div>
+<p id="result" role="status"></p>
 <p id="message" role="status">Loading cards…</p>
 <section hidden id="deck">
 <div class="strip"><strong id="counter"></strong><progress></progress>
 <div id="settings" hidden>
-<select id="level" aria-label="Difficulty"><option>Beginner</option><option>Lower intermediate</option><option>Intermediate</option><option>Advanced</option></select>
 <select id="accents" aria-label="Accents">
 <option value="strict">Strict accents</option>
 <option value="simple">Simple (é = e)</option>
@@ -45,6 +45,11 @@
 </div>
 <div id="details"><h2>Examples</h2><div id="examples"></div>
 <aside><svg><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span></span></aside>
+</div>
+<div class="actions">
+<div id="rating" role="group" aria-label="Card level">
+<span id="level" aria-live="polite"></span>
+</div>
 <button id="transfer"><svg aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg><span>Archive</span></button>
 </div>
 </div></article>

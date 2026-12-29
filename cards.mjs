@@ -56,7 +56,23 @@ if (command === 'add' && args.length) {
   const restore = db.prepare('DELETE FROM archive WHERE word = ?')
   const exists = db.prepare('SELECT 1 FROM cards WHERE word = ? AND content IS NOT NULL')
 
-  async function setArchive(req,res) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS learners (name TEXT PRIMARY KEY);
+    INSERT OR IGNORE INTO learners VALUES ('Learner 1');
+    CREATE TABLE IF NOT EXISTS levels (
+      learner TEXT REFERENCES learners(name),
+      word TEXT REFERENCES cards(word) ON DELETE CASCADE,
+      level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 4),
+      PRIMARY KEY (learner, word)
+    );
+  `)
+  const addLearner = db.prepare('INSERT OR IGNORE INTO learners VALUES (?)')
+  const saveLevel = db.prepare(`
+    INSERT INTO levels (learner, word, level) VALUES (?, ?, ?)
+    ON CONFLICT(learner, word) DO UPDATE SET level=excluded.level
+  `)
+
+  async function saveProgress(req,res) {
     if (req.method !== 'PUT') return res.writeHead(405).end()
     if (req.headers['content-type'] !== 'application/json' ||
         (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host)) {
@@ -69,11 +85,25 @@ if (command === 'add' && args.length) {
         body += chunk
         if (body.length > 65536) return res.writeHead(413).end()
       }
-      const {word, archived} = JSON.parse(body)
-      if (!valid(word) || typeof archived !== 'boolean') return res.writeHead(400).end()
+      const {word, archived, learner, level} = JSON.parse(body)
+      if (req.url !== '/archive' && (!valid(learner) || learner.length > 40 || learner !== learner.trim())) {
+        return res.writeHead(400).end()
+      }
+      if (req.url === '/learners') {
+        addLearner.run(learner)
+        return res.writeHead(204).end()
+      }
+      if (!valid(word)) return res.writeHead(400).end()
       if (!exists.get(word)) return res.writeHead(404).end()
-      const change = archived ? archive : restore
-      change.run(word)
+      if (req.url === '/levels') {
+        if (!Number.isInteger(level) || level < 1 || level > 4) return res.writeHead(400).end()
+        if (!db.prepare('SELECT 1 FROM learners WHERE name=?').get(learner)) return res.writeHead(404).end()
+        saveLevel.run(learner, word, level)
+      } else {
+        if (typeof archived !== 'boolean') return res.writeHead(400).end()
+        const change = archived ? archive : restore
+        change.run(word)
+      }
       res.writeHead(204).end()
     } catch (error) {
       res.writeHead(error.code === 'ERR_SQLITE_ERROR' ? 500 : 400).end()
@@ -86,7 +116,7 @@ if (command === 'add' && args.length) {
     if (req.headers.host !== '127.0.0.1:'+port && req.headers.host !== 'localhost:'+port) return res.writeHead(403).end()
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Security-Policy',"default-src 'self'; img-src data:; media-src data:; frame-ancestors 'none'")
-    if (req.url === '/archive') return setArchive(req,res)
+    if (['/archive','/levels','/learners'].includes(req.url)) return saveProgress(req,res)
     if (req.url === '/cards' || req.url === '/decks') {
       res.setHeader('Content-Type','application/json')
       const decks = {working: [], archive: []}
@@ -94,7 +124,10 @@ if (command === 'add' && args.length) {
         const deck = row.archived ? decks.archive : decks.working
         deck.push(JSON.parse(row.content))
       }
-      return res.end(JSON.stringify(req.url === '/cards' ? decks.working : decks))
+      if (req.url === '/cards') return res.end(JSON.stringify(decks.working))
+      decks.learners = db.prepare('SELECT name FROM learners ORDER BY rowid').all().map(row=>row.name)
+      decks.levels = db.prepare('SELECT learner, word, level FROM levels').all()
+      return res.end(JSON.stringify(decks))
     }
     if (!Object.hasOwn(files,req.url)) return res.writeHead(404).end()
     const file = files[req.url]
