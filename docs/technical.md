@@ -19,13 +19,11 @@ The server binds to `127.0.0.1` and serves the browser app at `/`. The browser l
 
 `PUT /archive` accepts a JSON object with the exact `word` key and a boolean `archived` flag. Use `true` to archive and `false` to restore. Repeating a request is safe. The server returns 204 on success and 404 for missing or pending words.
 
-## Learner profiles and levels
+## Card levels
 
-The server creates a default profile called **Learner 1**. The browser remembers the selected name in local storage. Profiles are local to the database and share deck membership. Anyone with access to the game can select any profile.
+SQLite stores one level per card in `card_levels`, keyed by the exact `word`. Cards without a saved level start at Level 1. Reimporting the same word preserves its level. All browsers using the same database share these settings. Reload other open tabs to see changes.
 
-`GET /decks` includes the `learners` name list and `levels` records. Send JSON to `PUT /learners` with a trimmed `learner` name of 1–40 characters. Send `learner`, the exact card key `word` and an integer `level` from 1 to 4 to `PUT /levels`. Both writes return 204 on success.
-
-SQLite stores each level under the pair of learner name and word. Missing pairs default to Level 1. Reimporting the same word preserves its levels. Reload other open tabs to see changes.
+`GET /decks` includes a `levels` array of saved `word` and `level` pairs. Send those two fields as JSON to `PUT /levels` to save a choice. The level must be an integer from 1 to 4. The server returns 204 on success, 400 for invalid values and 404 for missing or pending cards.
 
 ## Add cards
 

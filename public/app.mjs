@@ -1,6 +1,6 @@
 import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
-const answer = $('#answer'), learner = $('#learner'), heading = $('h1')
+const answer = $('#answer'), heading = $('h1')
 const accents = $('#accents')
 const collection = $('#collection')
 const transfer = $('#transfer')
@@ -10,8 +10,8 @@ try {
   if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
 } catch { /* Storage may be disabled. Keep the default for this session. */ }
 let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
-const profiles = new Map()
-let activeLearner, level
+const levels = new Map()
+let level
 const hints = ['Faint letters and audio', 'Shuffled letters and audio', 'Audio without letter hints', 'Picture and translation only']
 const tooltip = element('span','')
 tooltip.id = 'levelHint'
@@ -51,7 +51,7 @@ const icons = hints.map((hint,index)=>{
 })
 
 function displayLevel() {
-  level = profiles.get(activeLearner).get(deck[index].word) ?? 1
+  level = levels.get(deck[index].word) ?? 1
   icons.forEach((button,index)=>{
     button.classList.toggle('dim',index >= level)
     button.setAttribute('aria-pressed',index + 1 === level)
@@ -61,8 +61,8 @@ function displayLevel() {
 async function changeLevel(value) {
   if (saving || value === level) return
   const word = deck[index].word
-  if (!await save('/levels',{learner:activeLearner,word,level:value})) return
-  profiles.get(activeLearner).set(word,value)
+  if (!await save('/levels',{word,level:value})) return
+  levels.set(word,value)
   displayLevel()
   if (practice && !solved) {
     stop()
@@ -70,32 +70,6 @@ async function changeLevel(value) {
   } else {
     icons[value-1].focus({preventScroll:true})
   }
-}
-
-function addProfile(name) {
-  profiles.set(name,new Map())
-  learner.add(new Option(name,name))
-}
-
-learner.onchange = async () => {
-  let name = learner.value
-  if (!name) {
-    learner.value = activeLearner
-    name = window.prompt('New learner name (up to 40 characters)')?.trim()
-    if (!name) return
-    if (name.length > 40 || profiles.has(name)) {
-      $('#result').textContent = 'Use a unique name up to 40 characters long.'
-      return
-    }
-    if (!await save('/learners',{learner:name})) return
-    learner.remove(learner.length-1)
-    addProfile(name)
-    learner.add(new Option('+ Add learner',''))
-  }
-  activeLearner = learner.value = name
-  try { localStorage.setItem('learner',name) } catch { /* Session only */ }
-  $('#result').textContent = ''
-  show()
 }
 
 function stop(){
@@ -311,7 +285,7 @@ $('#practice').onclick=()=>{if(!deck) return;practice=true;show()}
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
-  if(saving || !deck?.length || e.target===collection || e.target===accents || e.target===learner || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
+  if(saving || !deck?.length || e.target===collection || e.target===accents || e.target===answer || e.altKey || e.metaKey || e.ctrlKey) return
   if(e.key==='ArrowRight') move(1)
   if(e.key==='ArrowLeft') move(-1)
 }
@@ -319,15 +293,7 @@ try{
   const response = await fetch('/decks')
   if (!response.ok) throw Error('Could not load decks')
   decks = await response.json()
-  decks.learners.forEach(addProfile)
-  learner.add(new Option('+ Add learner',''))
-  activeLearner = decks.learners[0]
-  try {
-    const saved = localStorage.getItem('learner')
-    if (profiles.has(saved)) activeLearner = saved
-  } catch { /* Session only */ }
-  learner.value = activeLearner
-  for (const row of decks.levels) profiles.get(row.learner).set(row.word,row.level)
+  for (const {word, level} of decks.levels) levels.set(word,level)
   if(decks.working.length || decks.archive.length){
     shuffleInPlace(decks.working)
     shuffleInPlace(decks.archive)

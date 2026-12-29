@@ -56,20 +56,23 @@ if (command === 'add' && args.length) {
   const restore = db.prepare('DELETE FROM archive WHERE word = ?')
   const exists = db.prepare('SELECT 1 FROM cards WHERE word = ? AND content IS NOT NULL')
 
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS learners (name TEXT PRIMARY KEY);
-    INSERT OR IGNORE INTO learners VALUES ('Learner 1');
-    CREATE TABLE IF NOT EXISTS levels (
-      learner TEXT REFERENCES learners(name),
-      word TEXT REFERENCES cards(word) ON DELETE CASCADE,
-      level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 4),
-      PRIMARY KEY (learner, word)
-    );
-  `)
-  const addLearner = db.prepare('INSERT OR IGNORE INTO learners VALUES (?)')
+  // Import the original profile once when upgrading a preview database.
+  db.exec('BEGIN IMMEDIATE')
+  const hasTable = db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?")
+  if (!hasTable.get('card_levels')) {
+    db.exec(`CREATE TABLE card_levels (
+      word TEXT PRIMARY KEY REFERENCES cards(word) ON DELETE CASCADE,
+      level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 4)
+    )`)
+    if (hasTable.get('levels')) {
+      db.exec(`INSERT INTO card_levels (word, level)
+        SELECT word, level FROM levels WHERE learner='Learner 1'`)
+    }
+  }
+  db.exec('COMMIT')
   const saveLevel = db.prepare(`
-    INSERT INTO levels (learner, word, level) VALUES (?, ?, ?)
-    ON CONFLICT(learner, word) DO UPDATE SET level=excluded.level
+    INSERT INTO card_levels (word, level) VALUES (?, ?)
+    ON CONFLICT(word) DO UPDATE SET level=excluded.level
   `)
 
   async function saveProgress(req,res) {
@@ -85,20 +88,12 @@ if (command === 'add' && args.length) {
         body += chunk
         if (body.length > 65536) return res.writeHead(413).end()
       }
-      const {word, archived, learner, level} = JSON.parse(body)
-      if (req.url !== '/archive' && (!valid(learner) || learner.length > 40 || learner !== learner.trim())) {
-        return res.writeHead(400).end()
-      }
-      if (req.url === '/learners') {
-        addLearner.run(learner)
-        return res.writeHead(204).end()
-      }
+      const {word, archived, level} = JSON.parse(body)
       if (!valid(word)) return res.writeHead(400).end()
       if (!exists.get(word)) return res.writeHead(404).end()
       if (req.url === '/levels') {
         if (!Number.isInteger(level) || level < 1 || level > 4) return res.writeHead(400).end()
-        if (!db.prepare('SELECT 1 FROM learners WHERE name=?').get(learner)) return res.writeHead(404).end()
-        saveLevel.run(learner, word, level)
+        saveLevel.run(word, level)
       } else {
         if (typeof archived !== 'boolean') return res.writeHead(400).end()
         const change = archived ? archive : restore
@@ -116,7 +111,7 @@ if (command === 'add' && args.length) {
     if (req.headers.host !== '127.0.0.1:'+port && req.headers.host !== 'localhost:'+port) return res.writeHead(403).end()
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Security-Policy',"default-src 'self'; img-src data:; media-src data:; frame-ancestors 'none'")
-    if (['/archive','/levels','/learners'].includes(req.url)) return saveProgress(req,res)
+    if (['/archive','/levels'].includes(req.url)) return saveProgress(req,res)
     if (req.url === '/cards' || req.url === '/decks') {
       res.setHeader('Content-Type','application/json')
       const decks = {working: [], archive: []}
@@ -125,8 +120,7 @@ if (command === 'add' && args.length) {
         deck.push(JSON.parse(row.content))
       }
       if (req.url === '/cards') return res.end(JSON.stringify(decks.working))
-      decks.learners = db.prepare('SELECT name FROM learners ORDER BY rowid').all().map(row=>row.name)
-      decks.levels = db.prepare('SELECT learner, word, level FROM levels').all()
+      decks.levels = db.prepare('SELECT word, level FROM card_levels').all()
       return res.end(JSON.stringify(decks))
     }
     if (!Object.hasOwn(files,req.url)) return res.writeHead(404).end()

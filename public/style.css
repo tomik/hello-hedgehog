@@ -98,7 +98,6 @@ h1.typing{display:none}
 #result{color:var(--ink);font-size:14px}
 #message{padding:24px;background:white;border-radius:16px}
 
-#learner{margin-left:auto;min-width:0;max-width:45%}
 #result:empty{display:none}
 article{position:relative}
 .content{padding-bottom:88px}
