@@ -17,20 +17,25 @@ const tooltip = element('span','')
 tooltip.id = 'levelHint'
 tooltip.hidden = true
 tooltip.setAttribute('aria-hidden','true')
-$('#rating').append(tooltip)
-const icons = hints.map((hint,index)=>{
-  const button = element('button','🦔')
-  const value = index + 1
-  const description = 'Level ' + value + ' · ' + hint
-  button.setAttribute('aria-label',description)
+$('.actions').append(tooltip)
+function attachHint(button) {
   button.onmouseenter = button.onfocus = () => {
-    tooltip.textContent = description
+    tooltip.textContent = button.getAttribute('aria-label')
     tooltip.hidden = false
   }
   button.onmouseleave = button.onblur = () => { tooltip.hidden = true }
   button.onkeydown = event => {
     if (event.key === 'Escape') tooltip.hidden = true
   }
+}
+attachHint(transfer)
+
+const icons = hints.map((hint,index)=>{
+  const button = element('button','🦔')
+  const value = index + 1
+  const description = 'Level ' + value + ' · ' + hint
+  button.setAttribute('aria-label',description)
+  attachHint(button)
   button.onclick = () => changeLevel(value)
   $('#rating').append(button)
   return button
@@ -38,7 +43,6 @@ const icons = hints.map((hint,index)=>{
 
 function displayLevel() {
   level = profiles.get(activeLearner).get(deck[index].word) ?? 1
-  $('#level').textContent = 'Level ' + level
   icons.forEach((button,index)=>{
     button.classList.toggle('dim',index >= level)
     button.setAttribute('aria-pressed',index + 1 === level)
@@ -187,7 +191,9 @@ function show(){
   collection.options[1].textContent = 'Archive (' + decks.archive.length + ')'
   $('#deck').hidden = !deck.length
   $('#message').hidden = !!deck.length
-  $('#transfer span').textContent = archived ? 'Restore to working deck' : 'Archive'
+  tooltip.hidden = true
+  transfer.setAttribute('aria-label',archived ? 'Restore to working deck' : 'Archive this card')
+  transfer.classList.toggle('restore',archived)
   $('#browse').setAttribute('aria-pressed',!practice)
   $('#practice').setAttribute('aria-pressed',practice)
   if (!deck.length) {

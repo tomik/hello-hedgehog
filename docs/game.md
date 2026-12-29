@@ -20,9 +20,9 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 
 The game opens on your **Working deck**, which holds the vocabulary you’re learning. Use the deck menu above the card to see how many cards are in each deck and switch between them.
 
-When you’ve learned a word or phrase, choose **Archive** on the full card. In Browse you can do this immediately. In Practice the button appears after you type the correct answer. The game removes the card from both Browse and Practice in the working deck, updates the counts and advances to the next working card.
+When you’ve learned a word or phrase, select the hedgehog in the green box beside the four level icons to **Archive** the card. In Browse you can do this immediately. In Practice the button appears after you type the correct answer. The game removes the card from both Browse and Practice in the working deck, updates the counts and advances to the next working card.
 
-You can browse or practice archived cards. Choose **Restore to working deck** on a full card to study it again in the working deck. If you archive your last working card, use the deck menu to open the archive.
+You can browse or practice archived cards. Select the hedgehog in the blue box marked ↑ to **Restore to working deck** to study it again in the working deck. If you archive your last working card, use the deck menu to open the archive.
 
 The game remembers which deck each card belongs to across sessions. New vocabulary starts in the working deck. Updating an archived card keeps it in the archive.
 
@@ -30,7 +30,7 @@ The game remembers which deck each card belongs to across sessions. New vocabula
 
 Every card starts at **Level 1** for each learner. Choose your name from the menu next to the deck selector, or choose **+ Add learner** to create a local profile. Learners share the working deck and archive. Each learner has their own card levels.
 
-The colored hedgehogs show your level. Hover over a hedgehog or focus it with the keyboard to preview its clues. Select the third hedgehog to set Level 3, for example. Choose a higher level when you need fewer clues or a lower one when you want more help. Only you change the level. Completing a card leaves its level in place.
+Count the colored hedgehogs among the first four icons to see your level. Hover over a hedgehog or focus it with the keyboard to preview its clues. Select the third hedgehog to set Level 3, for example. Choose a higher level when you need fewer clues or a lower one when you want more help. Only you change the level. Completing a card leaves its level in place.
 
 On a full card, the hedgehogs are beside the archive controls. You can also adjust the level while typing. The clues change immediately and you keep the letters you’ve entered. The game remembers your level when you archive or restore the card.
 
