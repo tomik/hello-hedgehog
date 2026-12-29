@@ -181,8 +181,6 @@ function show(){
   tooltip.hidden = true
   transfer.setAttribute('aria-label',archived ? 'Restore to working deck' : 'Archive this card')
   transfer.classList.toggle('restore',archived)
-  $('#browse').setAttribute('aria-pressed',!practice)
-  $('#practice').setAttribute('aria-pressed',practice)
   if (!deck.length) {
     $('#message').textContent = archived ? 'Your archive is empty.' :
       'Your working deck is empty. Open the archive to restore a card or add new vocabulary.'
@@ -234,7 +232,6 @@ collection.onchange = () => {
 async function save(path,data) {
   saving = true
   $('main').inert = true
-  $('nav').inert = true
   try {
     const response = await fetch(path, {
       method: 'PUT',
@@ -251,7 +248,6 @@ async function save(path,data) {
   } finally {
     saving = false
     $('main').inert = false
-    $('nav').inert = false
   }
 }
 
@@ -289,20 +285,18 @@ function openMode(isPractice) {
   practice = isPractice
   $('#home').hidden = true
   $('#lesson').hidden = false
-  $('nav').hidden = false
   show()
   if (!practice && deck.length) $('#listen').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
 
-$('#startBrowse').onclick = $('#browse').onclick = () => openMode(false)
-$('#startPractice').onclick = $('#practice').onclick = () => openMode(true)
+$('#startBrowse').onclick = () => openMode(false)
+$('#startPractice').onclick = () => openMode(true)
 $('#backHome').onclick = () => {
   stop()
   $('#message').hidden = true
   $('#result').textContent = ''
   $('#lesson').hidden = true
-  $('nav').hidden = true
   $('#home').hidden = false
   $(practice ? '#startPractice' : '#startBrowse').focus({preventScroll:true})
   window.scrollTo(0,0)

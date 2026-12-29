@@ -4,7 +4,7 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 
 ## Home
 
-Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. Use **Home** beside the deck menu to return to the start screen. This stops playback and clears any unfinished answer. Your current deck and position are remembered until you reload the page.
+Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. To switch modes, select **Home** beside the deck menu and choose the other activity. This stops playback and clears any unfinished answer. Your current deck and position are remembered until you reload the page.
 
 ## Languages
 

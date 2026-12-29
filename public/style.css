@@ -4,7 +4,7 @@
 body{margin:0;background:#f7f7fc;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit;color:inherit}
 button,select{cursor:pointer;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 20px;font-size:15px;font-weight:600}
-button,header,nav,.brand,.language,.strip,.heading,footer,aside,.example{display:flex;align-items:center;gap:10px}
+button,header,.brand,.language,.strip,.heading,footer,aside,.example{display:flex;align-items:center;gap:10px}
 button{justify-content:center;transition:background .15s,transform .15s}
 button:hover{background:#eeecff;transform:translateY(-1px)}
 button:focus-visible,select:focus-visible{outline:3px solid #9891f7}
@@ -13,9 +13,6 @@ header{height:88px;padding:0 6%;background:white;border-bottom:1px solid var(--l
 .brand{font-size:27px;font-weight:800;letter-spacing:-1.3px;gap:14px}
 .brand i{width:24px;height:31px;border-radius:6px;transform:rotate(10deg);background:var(--accent);box-shadow:-3px 1px white,-8px 3px #afa5ff;margin-left:7px}
 .brand i:before{content:"✦";display:block;color:white;text-align:center;font-size:20px}
-nav{position:absolute;left:50%;transform:translateX(-50%);background:#f2f2f8;padding:5px;border-radius:15px;gap:2px}
-nav button{background:none;border:none;color:#696980;padding:10px 24px;border-radius:11px}
-nav [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 2px 6px #28224518}
 .language{font-size:14px;font-weight:550;gap:8px}
 .language span,#hint{color:#797b91}
 .language i{width:23px;height:16px;border-radius:3px;background:linear-gradient(90deg,#234394 33%,white 33% 66%,#ef4851 66%);box-shadow:0 0 0 1px #ddd}
@@ -67,8 +64,6 @@ h1{white-space:pre-wrap}
 h1.typing{color:black}
 @media(max-width:760px){
 header{height:auto;flex-wrap:wrap;padding:16px 5%}
-nav{width:100%;margin-top:8px}
-nav button{flex:1;padding:9px}
 article{display:flex;flex-direction:column;border-radius:18px;min-height:0}
 article img{height:clamp(180px,55vw,300px)}
 .content{width:100%;padding:24px}
@@ -80,11 +75,9 @@ footer button{padding:12px}
 }
 @media(max-width:960px){
   .brand{font-size:21px;letter-spacing:-.8px}
-  nav{position:static;transform:none}
 }
 @media(max-width:760px){
   img{object-position:center 73%}
-  nav{order:3}
 }
 .entry{position:relative;margin:12px 0}
 #answer{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:text}
