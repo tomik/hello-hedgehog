@@ -52,7 +52,9 @@ footer{margin-top:26px;justify-content:space-between}
 .hints span{display:inline-block}
 .hints span+span::before{content:" · ";white-space:pre}
 #deck[hidden]+footer :is(#prev,.forward,#hint){display:none}
-.forward{display:flex;gap:10px}
+.backward,.forward{display:flex;gap:10px}
+.forward{margin-left:auto}
+footer button{min-height:48px}
 #again{color:var(--accent)}
 #prev svg{transform:rotate(180deg)}
 #next{background:var(--accent);color:white;border-color:transparent;padding:13px 23px}
@@ -94,7 +96,7 @@ h1.typing{display:none}
   footer{gap:5px}
   footer #backHome span,footer:has(#again:not([hidden])) #prev span{display:none}
   footer #backHome,footer #prev{padding:10px}
-  .forward{gap:6px}
+  .backward,.forward{gap:6px}
   .forward button,.forward #next{padding:12px 9px;gap:5px;font-size:14px}
 }
 @media(max-width:390px){
@@ -156,8 +158,6 @@ article{position:relative}
 .choices svg:first-child{width:54px;height:54px;padding:13px;border-radius:16px;background:#ece9ff}
 #startPractice{color:#147765}
 #startPractice svg:first-child{background:#dff7ed}
-#backHome{padding:9px 13px;color:var(--accent)}
-#backHome svg{width:18px}
 @media(max-width:760px){
   .mascot{width:170px;margin-top:24px}
   #home p{font-size:16px;margin-bottom:24px}
