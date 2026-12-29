@@ -2,10 +2,8 @@ import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logi
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), heading = $('.heading h1')
 const accents = $('#accents')
-const collection = $('#collection')
 const transfer = $('#transfer')
-const positions = {working: 0, archive: 0}
-let decks, saving = false
+let saving = false
 try {
   if(localStorage.getItem('accentMode')==='simple') accents.value='simple'
 } catch { /* Storage may be disabled. Keep the default for this session. */ }
@@ -170,18 +168,12 @@ function update(){
 }
 function show(){
   stop()
-  const archived = collection.value === 'archive'
-  collection.options[0].textContent = 'Working deck (' + decks.working.length + ')'
-  collection.options[1].textContent = 'Archive (' + decks.archive.length + ')'
   $('#deck').hidden = !deck.length
   $('#message').hidden = !!deck.length
   tooltip.hidden = true
-  transfer.setAttribute('aria-label',archived ? 'Restore to working deck' : 'Archive this card')
-  transfer.classList.toggle('restore',archived)
   if (!deck.length) {
-    $('#message').textContent = archived ? 'Your archive is empty.' :
-      'Your working deck is empty. Open the archive to restore a card or add new vocabulary.'
-    collection.focus()
+    $('#message').textContent = 'Your working deck is empty. Add new vocabulary to continue.'
+    $('#backHome').focus()
     return
   }
   const card = deck[index]
@@ -217,15 +209,6 @@ function prepareExercise(){
   answer.focus()
   if(level!==4) play(card)
 }
-collection.onchange = () => {
-  const previous = collection.value === 'working' ? 'archive' : 'working'
-  positions[previous] = index
-  deck = decks[collection.value]
-  index = positions[collection.value]
-  $('#result').textContent = ''
-  show()
-}
-
 async function save(path,data) {
   saving = true
   $('main').inert = true
@@ -251,13 +234,10 @@ async function save(path,data) {
 transfer.onclick = async () => {
   if (saving || !deck.length || (practice && !solved)) return
   const card = deck[index]
-  const archived = collection.value === 'working'
-  if (!await save('/archive',{word:card.word,archived})) return
+  if (!await save('/archive',{word:card.word, archived:true})) return
   deck.splice(index,1)
-  const destination = archived ? decks.archive : decks.working
-  destination.push(card)
   if (index >= deck.length) index = 0
-  $('#result').textContent = archived ? 'Card archived' : 'Card restored'
+  $('#result').textContent = 'Card archived'
   show()
 }
 
@@ -311,18 +291,17 @@ document.onkeydown=e=>{
     return
   }
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
-  if(!deck?.length || e.target===collection || e.target===accents) return
+  if(!deck?.length || e.target===accents) return
   e.preventDefault()
   move(e.key==='ArrowRight' ? 1 : -1)
 }
 try{
   const response = await fetch('/decks')
   if (!response.ok) throw Error('Could not load decks')
-  decks = await response.json()
+  const decks = await response.json()
   for (const {word, completed} of decks.progress) progress.set(word,completed)
   if(decks.working.length || decks.archive.length){
     shuffleInPlace(decks.working)
-    shuffleInPlace(decks.archive)
     deck = decks.working
     $('#message').hidden = true
     $('#startBrowse').disabled = false

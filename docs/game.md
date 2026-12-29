@@ -4,7 +4,7 @@ Hello Hedgehog is a browser game for learning vocabulary. You see one flashcard 
 
 ## Home
 
-Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. To return from either mode, press **Escape** or select **Home** beside the deck menu. Escape also works while typing. This stops playback and clears any unfinished answer. Your current deck and position are remembered until you reload the page.
+Choose **Browse** to explore full cards or **Practice** to type answers. The first card appears after you choose a mode. To return from either mode, press **Escape** or select **Home**. Escape also works while typing. This stops playback and clears any unfinished answer. Your position in the working deck is remembered until you reload the page.
 
 ## Languages
 
@@ -22,11 +22,9 @@ Choose **Browse** to explore full cards or **Practice** to type answers. The fir
 
 ## Working deck and archive
 
-Your first session starts with the **Working deck**, which holds the vocabulary you’re learning. Use the deck menu above the card to see how many cards are in each deck and switch between them.
+Browse and Practice both use the **working deck**, which holds the vocabulary you’re learning.
 
 When you’ve learned a word or phrase, select the hedgehog in the muted green box at the right end of the row to **Archive** the card. In Browse you can do this immediately. In Practice the button appears after you type the correct answer. The game removes the card from both Browse and Practice in the working deck, updates the counts and advances to the next working card.
-
-You can browse or practice archived cards. Select the hedgehog in the blue box marked ↑ to restore the card to your working deck. If you archive your last working card, use the deck menu to open the archive.
 
 The game remembers which deck each card belongs to across sessions. New vocabulary starts in the working deck. Updating an archived card keeps it in the archive.
 
@@ -44,13 +42,13 @@ Finish a level to earn one hedgehog and reveal the full card for review. The gam
 | 3 | Level 4 · Picture and translation only |
 | 4 | All levels complete. Keep practicing at Level 4 or archive the card. |
 
-You can correct mistakes and still earn the hedgehog. Browsing, skipping, archiving and restoring a card preserve its progress.
+You can correct mistakes and still earn the hedgehog. Browsing, skipping and archiving a card preserve its progress.
 
 Hover over an icon or focus it with the keyboard. A tooltip points to that icon and describes its clues or its archive action.
 
 ## Card order
 
-The game shuffles each deck independently when you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card in the selected deck once before repeating the sequence. **Previous** takes you back through the same sequence.
+The game shuffles the working deck when you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card in the working deck once before repeating the sequence. **Previous** takes you back through the same sequence.
 
 Press **←** for the previous card or **→** for the next, even while typing. Leaving an unfinished card clears the partial answer and preserves earned hedgehogs.
 
