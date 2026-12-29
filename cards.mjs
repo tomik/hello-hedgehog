@@ -103,12 +103,12 @@ if (command === 'add' && args.length) {
     }
   }
 
-  const files = {'/':'index.html','/app.mjs':'app.mjs','/logic.mjs':'logic.mjs','/style.css':'style.css'}
+  const files = {'/':'index.html','/app.mjs':'app.mjs','/logic.mjs':'logic.mjs','/style.css':'style.css','/progress.png':'progress.png'}
   const port = Number(process.env.PORT || 3000)
   createServer((req,res)=>{
     if (req.headers.host !== '127.0.0.1:'+port && req.headers.host !== 'localhost:'+port) return res.writeHead(403).end()
     res.setHeader('Cache-Control','no-store')
-    res.setHeader('Content-Security-Policy',"default-src 'self'; img-src data:; media-src data:; frame-ancestors 'none'")
+    res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; media-src data:; frame-ancestors 'none'")
     if (['/archive','/completions'].includes(req.url)) return saveProgress(req,res)
     if (req.url === '/cards' || req.url === '/decks') {
       res.setHeader('Content-Type','application/json')
@@ -123,7 +123,9 @@ if (command === 'add' && args.length) {
     }
     if (!Object.hasOwn(files,req.url)) return res.writeHead(404).end()
     const file = files[req.url]
-    res.setHeader('Content-Type', 'text/'+({'.html':'html','.mjs':'javascript','.css':'css'}[extname(file)])+'; charset=utf-8')
+    const types = {'.html':'text/html', '.mjs':'text/javascript', '.css':'text/css', '.png':'image/png'}
+    const type = types[extname(file)]
+    res.setHeader('Content-Type', type.startsWith('text/') ? type + '; charset=utf-8' : type)
     res.end(readFileSync('public/'+file))
   }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))
 } else {

@@ -30,25 +30,18 @@ function attachHint(button) {
 }
 attachHint(transfer)
 
-const icons = hints.map(()=>{
-  const icon = element('span','🦔')
-  icon.tabIndex = 0
-  icon.setAttribute('role','img')
-  attachHint(icon)
-  $('#rating').append(icon)
-  return icon
-})
-
+// Horizontal bounds of the five illustrations in progress.png.
+const spriteEdges = [0, 434, 862, 1298, 1724, 2172]
+const rating = $('#rating')
 function displayLevel() {
   const completed = progress.get(deck[index].word) ?? 0
   level = Math.min(completed + 1, 4)
-  $('#rating').setAttribute('aria-label',completed + ' of 4 levels completed')
-  icons.forEach((icon,index)=>{
-    const earned = index < completed
-    icon.classList.toggle('dim',!earned)
-    const status = earned ? 'Completed' : index === completed ? 'Next' : 'Upcoming'
-    icon.setAttribute('aria-label',status + ' · Level ' + (index+1) + ' · ' + hints[index])
-  })
+  const left = spriteEdges[completed]
+  const width = spriteEdges[completed+1] - left
+  $('#rating svg').setAttribute('viewBox', `${left} 140 ${width} 524`)
+  const description = completed === 4 ? 'All 4 levels complete' :
+    completed + '/4 complete · Level ' + level + ' · ' + hints[completed]
+  rating.setAttribute('aria-label',description)
 }
 
 async function completeExercise() {
@@ -59,7 +52,7 @@ async function completeExercise() {
   if (result) {
     progress.set(word,result.completed)
     displayLevel()
-    $('#hint').textContent = '✓ ' + result.completed + '/4 hedgehogs · Press Enter to continue'
+    $('#hint').textContent = '✓ ' + result.completed + '/4 levels complete · Press Enter to continue'
   } else {
     $('#hint').textContent = 'Correct! Progress unconfirmed. Practice again to retry.'
   }

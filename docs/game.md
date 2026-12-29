@@ -30,27 +30,23 @@ The game remembers which deck each card belongs to across sessions. New vocabula
 
 ## How well do you know each card?
 
-Each card starts with **zero hedgehogs**. The game chooses the practice level automatically for each card. The four hedgehogs at the bottom right show how many levels you’ve completed. Selecting a hedgehog has no effect on your level.
+The hedgehog at the top right of the text shows your progress on that card. Hover over it or focus it with the keyboard to see how many levels you’ve completed and which clues you’ll get next.
 
-Finish a level to earn one hedgehog and reveal the full card for review. The game saves your progress immediately. For example, if you earn your second hedgehog and close the game, you’ll start at Level 3 the next time you practice that card.
+| Hedgehog | Levels complete | Next practice |
+| --- | --- | --- |
+| Question mark | 0 | Level 1 · Faint letters and audio |
+| Pencil | 1 | Level 2 · Shuffled letters and audio |
+| Book and glasses | 2 | Level 3 · Audio without letter hints |
+| Light bulb | 3 | Level 4 · Picture and translation only |
+| Graduation cap | 4 | Repeat Level 4 or archive the card. |
 
-| Hedgehogs earned | Next practice |
-| --- | --- |
-| 0 | Level 1 · Faint letters and audio |
-| 1 | Level 2 · Shuffled letters and audio |
-| 2 | Level 3 · Audio without letter hints |
-| 3 | Level 4 · Picture and translation only |
-| 4 | All levels complete. Keep practicing at Level 4 or archive the card. |
-
-You can correct mistakes and still earn the hedgehog. Browsing, skipping and archiving a card preserve its progress.
-
-Hover over an icon or focus it with the keyboard. A tooltip points to that icon and describes its clues or its archive action.
+Finish a level to reveal the full card and see the hedgehog change. The game saves progress immediately. You can correct mistakes and still complete a level. Browsing, skipping and archiving a card preserve its progress.
 
 ## Card order
 
 The game shuffles the working deck when you open or reload the page. Browse and Practice share that order, so switching modes keeps you on the same card. **Next card** visits every card in the working deck once before repeating the sequence. **Previous** takes you back through the same sequence.
 
-Press **←** for the previous card or **→** for the next, even while typing. Leaving an unfinished card clears the partial answer and preserves earned hedgehogs.
+Press **←** for the previous card or **→** for the next, even while typing. Leaving an unfinished card clears the partial answer and preserves completed levels.
 
 ## 1. Browsing
 
@@ -60,7 +56,7 @@ The full card appears and the game plays the word or phrase aloud. Use the speak
 
 The goal is to recall and type the word or phrase. Speaking practice is planned for a later version.
 
-Choose **Practice again** to repeat the current card without moving through the deck. During typing, this clears your answer and restarts the same level. After a correct answer, it starts the next level you’ve earned. Once you have four hedgehogs, it repeats Level 4.
+Choose **Practice again** to repeat the current card without moving through the deck. During typing, this clears your answer and restarts the same level. After a correct answer, it starts the next level you’ve earned. Once you’ve completed all four levels, it repeats Level 4.
 
 ### Rules for all levels
 

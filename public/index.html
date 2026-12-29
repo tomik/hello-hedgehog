@@ -37,7 +37,7 @@
 <span><strong>Browse</strong>Explore cards, hear pronunciation and read examples.</span>
 <svg><use href="#arrow"/></svg></button>
 <button id="startPractice" disabled><svg><use href="#practiceIcon"/></svg>
-<span><strong>Practice</strong>Type the French words and phrases to earn hedgehogs.</span>
+<span><strong>Practice</strong>Type French words and phrases to advance through four levels.</span>
 <svg><use href="#arrow"/></svg></button>
 </div>
 </section>
@@ -49,8 +49,13 @@
 <article>
 <img alt="Vocabulary illustration">
 <div class="content">
+<div id="rating" role="img" tabindex="0">
+<svg aria-hidden="true"><image href="/progress.png" width="2172" height="724"/></svg>
+</div>
+<div class="summary">
 <div class="heading"><h1 lang="fr"></h1><button id="listen" aria-label="Play French pronunciation"><svg><use href="#sound"/></svg></button></div>
 <div id="meaning"></div>
+</div>
 <div id="exercise" hidden>
 <label for="answer">Type the French phrase</label>
 <div class="entry">
@@ -63,7 +68,6 @@
 <aside><svg><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span></span></aside>
 </div>
 <div class="actions">
-<div id="rating" role="group" aria-label="Card level"></div>
 <button id="transfer" aria-label="Archive this card"><span aria-hidden="true">🦔</span></button>
 </div>
 </div></article>
