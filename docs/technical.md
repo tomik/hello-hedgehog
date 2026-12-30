@@ -28,14 +28,14 @@ git clone --branch master https://github.com/tomik/hello-hedgehog.git
 cd hello-hedgehog
 ```
 
-GitHub contains the game code only. Before starting a fresh copy, create a folder named `data` beside `cards.mjs` and place a separately supplied `cards.sqlite` inside it. You can also [import your own cards](#add-cards). A database includes progress, so use a separate demo copy for testing. Keep any existing database safe before replacing it.
+For the original five cards, ask an agent to follow [Build the five sample cards](build-sample-cards-instruction.md). GitHub contains no deck data. Before starting a fresh copy, create a folder named `data` beside `cards.mjs` and place a separately supplied `cards.sqlite` inside it. You can also [import your own cards](#add-cards). A database includes progress, so use a separate demo copy for testing. Keep any existing database safe before replacing it.
 
 ### Troubleshooting
 
 - **No cards yet** — Stop the server and check that `data/cards.sqlite` contains a prepared deck. A first run without a deck creates an empty database. Queuing phrases alone does not make playable cards.
 - **Command not found** — Reopen the terminal after installing Node.js. If the error mentions `cards.mjs`, check that the terminal is in the folder containing that file.
 - **Port already in use** — On macOS or Linux run `PORT=3001 node cards.mjs serve`. In PowerShell run `$env:PORT=3001; node cards.mjs serve`. Open [port 3001](http://127.0.0.1:3001/).
-- **No sound** — Click the speaker button. The demo uses browser speech synthesis, so check that a French voice is available on your device.
+- **No sound** — Click the speaker button. The original five cards include recordings. For cards without recordings, check that a French voice is available on your device.
 
 ## Server and decks
 
