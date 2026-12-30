@@ -21,10 +21,10 @@ Install [Node.js 24](https://nodejs.org/en/download) and use a modern browser. N
 
 ### Get the source and a deck
 
-For the version with two consecutive passes and animated hedgehogs, use the [practice branch](https://github.com/tomik/hello-hedgehog/tree/feature/practice-streaks). Choose **Code → Download ZIP** and extract it, or use Git.
+Open [Hello Hedgehog on GitHub](https://github.com/tomik/hello-hedgehog/tree/master). Choose **Code → Download ZIP** and extract it, or use Git.
 
 ```sh
-git clone --branch feature/practice-streaks https://github.com/tomik/hello-hedgehog.git
+git clone --branch master https://github.com/tomik/hello-hedgehog.git
 cd hello-hedgehog
 ```
 
