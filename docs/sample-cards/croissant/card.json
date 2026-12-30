@@ -1,0 +1,21 @@
+[
+  {
+    "word": "le croissant",
+    "translation": "the croissant",
+    "note": "Croissant is masculine. Use un croissant when ordering one at a bakery.",
+    "image": "docs/sample-cards/croissant/image.svg",
+    "examples": [
+      {
+        "fr": "Je voudrais un croissant, s’il vous plaît.",
+        "en": "I’d like a croissant, please.",
+        "audio": "docs/sample-cards/croissant/example-1.m4a"
+      },
+      {
+        "fr": "Le croissant est encore chaud.",
+        "en": "The croissant is still warm.",
+        "audio": "docs/sample-cards/croissant/example-2.m4a"
+      }
+    ],
+    "audio": "docs/sample-cards/croissant/term.m4a"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "word": "le café",
+    "translation": "the coffee",
+    "note": "Un café can mean a cup of coffee or a café, depending on context.",
+    "image": "docs/sample-cards/cafe/image.svg",
+    "examples": [
+      {
+        "fr": "Le café est prêt.",
+        "en": "The coffee is ready.",
+        "audio": "docs/sample-cards/cafe/example-1.m4a"
+      },
+      {
+        "fr": "Je bois mon café sans sucre.",
+        "en": "I drink my coffee without sugar.",
+        "audio": "docs/sample-cards/cafe/example-2.m4a"
+      }
+    ],
+    "audio": "docs/sample-cards/cafe/term.m4a"
+  }
+]

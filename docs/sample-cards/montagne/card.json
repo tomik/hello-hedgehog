@@ -1,0 +1,21 @@
+[
+  {
+    "word": "la montagne",
+    "translation": "the mountain",
+    "note": "Use à la montagne to talk about going to the mountains.",
+    "image": "docs/sample-cards/montagne/image.svg",
+    "examples": [
+      {
+        "fr": "La montagne est couverte de neige.",
+        "en": "The mountain is covered in snow.",
+        "audio": "docs/sample-cards/montagne/example-1.m4a"
+      },
+      {
+        "fr": "Nous allons à la montagne en hiver.",
+        "en": "We go to the mountains in winter.",
+        "audio": "docs/sample-cards/montagne/example-2.m4a"
+      }
+    ],
+    "audio": "docs/sample-cards/montagne/term.m4a"
+  }
+]

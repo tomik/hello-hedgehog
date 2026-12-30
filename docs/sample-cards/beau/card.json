@@ -1,0 +1,21 @@
+[
+  {
+    "word": "il fait beau",
+    "translation": "the weather is nice",
+    "note": "French uses the verb faire in many weather expressions.",
+    "image": "docs/sample-cards/beau/image.svg",
+    "examples": [
+      {
+        "fr": "Il fait beau aujourd’hui.",
+        "en": "The weather is nice today.",
+        "audio": "docs/sample-cards/beau/example-1.m4a"
+      },
+      {
+        "fr": "Quand il fait beau, je marche.",
+        "en": "When the weather is nice, I walk.",
+        "audio": "docs/sample-cards/beau/example-2.m4a"
+      }
+    ],
+    "audio": "docs/sample-cards/beau/term.m4a"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "word": "la lune",
+    "translation": "the moon",
+    "note": "Lune is feminine. La pleine lune means the full moon.",
+    "image": "docs/sample-cards/lune/image.svg",
+    "examples": [
+      {
+        "fr": "La lune brille ce soir.",
+        "en": "The moon is shining tonight.",
+        "audio": "docs/sample-cards/lune/example-1.m4a"
+      },
+      {
+        "fr": "Regarde la lune !",
+        "en": "Look at the moon!",
+        "audio": "docs/sample-cards/lune/example-2.m4a"
+      }
+    ],
+    "audio": "docs/sample-cards/lune/term.m4a"
+  }
+]

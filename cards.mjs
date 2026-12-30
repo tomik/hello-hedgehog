@@ -1,8 +1,8 @@
 import {mistakeLimit} from './public/logic.mjs'
 import { DatabaseSync } from 'node:sqlite'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { extname, resolve } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
@@ -37,7 +37,13 @@ if (command === 'add' && args.length) {
 } else if (command === 'pending') {
   for (const row of db.prepare('SELECT word FROM cards WHERE content IS NULL').all()) console.log(row.word)
 } else if (command === 'import' && args.length === 1) {
-  const cards = JSON.parse(readFileSync(args[0],'utf8')).map(prepare)
+  const source = args[0]
+  const files = statSync(source).isDirectory()
+    ? readdirSync(source,{withFileTypes:true}).filter(entry=>entry.isDirectory() && !entry.name.startsWith('.'))
+        .map(entry=>join(source,entry.name,'card.json')).sort()
+    : [source]
+  if (!files.length) throw Error('No card folders found in ' + source)
+  const cards = files.flatMap(file=>JSON.parse(readFileSync(file,'utf8')).map(prepare))
   const save = db.prepare('INSERT INTO cards VALUES(?,?) ON CONFLICT(word) DO UPDATE SET content=excluded.content')
   db.exec('BEGIN')
   for (const card of cards) save.run(card.word, JSON.stringify(card))
@@ -165,6 +171,6 @@ if (command === 'add' && args.length) {
     res.end(readFileSync('public/'+file))
   }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))
 } else {
-  console.error('Use serve, add "phrase" ..., pending or import path.json')
+  console.error('Use serve, add "phrase" ..., pending or import path.json or import directory')
   process.exitCode = 1
 }
