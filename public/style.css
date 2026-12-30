@@ -62,7 +62,7 @@ footer:has(#transfer:not([hidden])) .hints{order:3;flex:0 0 100%}
   footer:has(#transfer:not([hidden])) #again svg{display:block}
   #transfer{padding:0 7px;gap:4px;font-size:14px}
 }
-#again{color:var(--accent)}
+.practice-action{color:var(--accent)}
 #prev,#next{width:144px;height:48px;padding:0 12px}
 #prev svg{transform:rotate(180deg)}
 #next{background:var(--accent);color:white;border-color:transparent}
@@ -72,7 +72,7 @@ footer:has(#transfer:not([hidden])) .hints{order:3;flex:0 0 100%}
 #tiles{margin-bottom:12px}
 #tiles>span>span{color:var(--ink)}
 input{display:block;margin:10px 0;width:100%;padding:12px;border:2px solid #bbb6ee;border-radius:10px;font-size:20px}
-#feedback{color:#ac3232;min-height:26px}
+#feedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h1{white-space:pre-wrap}
 h1.typing{color:black}
 @media(max-width:760px){
@@ -98,6 +98,7 @@ footer button{padding:12px}
 .box-row>span>span{display:grid;place-items:center;width:32px;height:44px;border:1px solid #d6d6e5;border-radius:8px;color:#9798ad;background:#fafafe;font-size:22px;font-weight:600}
 #boxes .filled{background:#e5f7ef;border-color:#96d6ba;color:var(--green)}
 #boxes .current{border:2px solid var(--accent);background:#eeeaff;color:#8176c4;box-shadow:0 0 0 3px #5948d924}
+#boxes .current.mistake{background:#ffe3e3;color:#994650}
 .entry:focus-within .current{border-bottom-width:5px}
 h1.typing{display:none}
 @media(max-width:640px){
@@ -106,15 +107,15 @@ h1.typing{display:none}
 }
 @media(max-width:500px){
   footer{gap:5px}
-  footer:has(#again:not([hidden])):has(#transfer[hidden]) :is(#prev,#next){width:56px}
-  footer:has(#again:not([hidden])) :is(#prev,#next) span{display:none}
+  footer:has(.practice-action:not([hidden])):has(#transfer[hidden]) :is(#prev,#next){width:56px}
+  footer:has(.practice-action:not([hidden])) :is(#prev,#next) span{display:none}
   footer #backHome{padding:10px}
   .backward,.forward{gap:6px}
-  #again{padding:12px 9px;gap:5px;font-size:14px}
+  .practice-action{padding:12px 9px;gap:5px;font-size:14px}
 }
 @media(max-width:390px){
-  #again svg{display:none}
-  #again{padding:11px 6px;font-size:13px}
+  .practice-action svg{display:none}
+  .practice-action{padding:11px 6px;font-size:13px}
 }
 @media(max-width:500px){
   .box-row>span>span{width:26px;height:38px;font-size:19px}
@@ -163,4 +164,76 @@ article{position:relative}
   .choices strong{font-size:21px}
   .choices span{font-size:14px}
   .choices svg:first-child{width:44px;height:44px;padding:10px}
+}
+
+article:has(#exercise:not([hidden])) #rating,
+article:has(#exercise[hidden]) #watcher{display:none}
+.hints #hint:empty,.hints:has(#hint:empty) span::before{display:none}
+#watcher{width:var(--icon-width);height:var(--icon-height);color:#49251e;stroke-width:2.8}
+#watcher .head{transform-origin:50px 78px}
+#watcher .face{transform-origin:50px 54px}
+#watcher .gaze{transform:translateX(var(--look,0px))}
+@media(prefers-reduced-motion:no-preference){
+  #watcher .gaze{transition:transform .12s}
+  #watcher:not([data-gesture]) .head{animation:watch 3s ease-in-out infinite alternate}
+  #watcher[data-gesture="yes"] .head{animation:nod .42s ease-in-out 2}
+  #watcher[data-gesture="yes"] .face{animation:look-down .42s ease-in-out 2}
+  #watcher[data-gesture="no"] .head{animation:shake .8s ease-in-out}
+  #watcher[data-gesture="no"] .face{animation:turn .8s ease-in-out}
+}
+@keyframes watch{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes nod{50%{transform:translateY(4px) scaleY(.91)}}
+@keyframes look-down{50%{transform:translateY(5px) scaleY(.96)}}
+@keyframes shake{
+  15%,65%{transform:rotate(-5deg)}
+  40%,85%{transform:rotate(5deg)}
+}
+@keyframes turn{
+  15%,65%{transform:translateX(-10px) scaleX(.9)}
+  40%,85%{transform:translateX(10px) scaleX(.9)}
+}
+
+#rating.promoting svg:first-child{animation:level-in .38s .5s both}
+#rating .previous-level{position:absolute;inset:0;animation:level-out .24s .5s both}
+@keyframes level-out{
+  to{opacity:0;transform:scale(.84)}
+}
+@keyframes level-in{
+  from{opacity:0;transform:scale(.8)}
+  70%{opacity:1;transform:scale(1.06)}
+  to{opacity:1;transform:scale(1)}
+}
+.star-burst{
+  position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible;
+  width:var(--icon-width);height:var(--icon-height);opacity:0;
+  fill:#ffcf42;stroke:#e99316;stroke-width:1;
+}
+.actions:has(.promoting) .star-burst{animation:star-burst .56s .62s both}
+@keyframes star-burst{
+  from{opacity:0;transform:scale(.62) rotate(-8deg)}
+  32%{opacity:1;transform:scale(.97)}
+  60%{opacity:1}
+  to{opacity:0;transform:scale(1.13) rotate(5deg)}
+}
+
+#rating .pass-star{
+  display:none;position:absolute;bottom:0;right:-4px;width:40%;height:auto;
+  fill:#ffcf42;stroke:#ad620b;stroke-width:1.6;
+  filter:drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white)
+}
+#rating:is(.one-pass,.lose-star) .pass-star{display:block;z-index:1}
+#rating.gain-star .pass-star{animation:earn-star .48s .5s both}
+#rating.lose-star .pass-star{animation:lose-star .34s .5s both}
+.actions:has(.gain-star) .star-burst{
+  inset:auto -4% -4% auto;width:36%;height:36%;
+  animation:star-burst .5s .68s both
+}
+@keyframes earn-star{
+  from{opacity:0;transform:scale(.2) rotate(-35deg)}
+  60%{opacity:1;transform:scale(1.22) rotate(7deg)}
+  to{opacity:1;transform:none}
+}
+@keyframes lose-star{
+  from{opacity:1;transform:none}
+  to{opacity:0;transform:translateY(4px) scale(.25) rotate(20deg)}
 }

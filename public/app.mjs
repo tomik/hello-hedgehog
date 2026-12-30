@@ -1,39 +1,74 @@
-import {letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
+import {mistakeLimit,letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), heading = $('.heading h1')
 const transfer = $('#transfer')
 let saving = false
-let deck, index=0, practice=false, pool=[], solved=false, audio, generation=0
+let deck, index=0, practice=false, pool=[], finished=false, audio, generation=0
 const progress = new Map()
-let level
+let level, mistakes, limit, streakReset, attempt = 0
+const watcher = $('#watcher'), feedback = $('#feedback')
 const hints = ['Faint letters and audio', 'Shuffled letters and audio', 'Audio without letter hints', 'Picture and translation only']
 // Horizontal bounds of the five illustrations in progress.png.
 const spriteEdges = [0, 434, 862, 1298, 1724, 2172]
 const rating = $('#rating')
-function displayLevel() {
-  const completed = progress.get(deck[index].word) ?? 0
-  transfer.hidden = completed !== 4 || (practice && !solved)
+function clearPromotion() {
+  rating.classList.remove('promoting','gain-star','lose-star')
+  rating.querySelector('.previous-level')?.remove()
+}
+$('.star-burst').addEventListener('animationend', clearPromotion)
+
+function displayLevel(previous = null) {
+  const {completed=0,wins=0} = progress.get(deck[index].word) ?? {}
+  transfer.hidden = completed !== 4 || (practice && !finished)
   level = Math.min(completed + 1, 4)
   const left = spriteEdges[completed]
   const width = spriteEdges[completed+1] - left
-  $('#rating svg').setAttribute('viewBox', `${left} 140 ${width} 524`)
+  const icon = rating.querySelector('svg')
+  const animate = finished && practice && matchMedia('(prefers-reduced-motion: no-preference)').matches
+  const hadStar = rating.classList.contains('one-pass')
+  if (animate && previous !== null && completed > previous) {
+    const oldIcon = icon.cloneNode(true)
+    oldIcon.classList.add('previous-level')
+    rating.append(oldIcon)
+    rating.classList.add('promoting')
+    if (hadStar) rating.classList.add('lose-star')
+  } else if (animate && hadStar !== (wins === 1)) {
+    rating.classList.add(wins ? 'gain-star' : 'lose-star')
+  }
+  icon.setAttribute('viewBox', `${left} 140 ${width} 524`)
+  rating.classList.toggle('one-pass', wins === 1 && completed < 4)
   const description = completed === 4 ? 'All 4 levels complete' :
-    completed + '/4 complete · Level ' + level + ' · ' + hints[completed]
+    completed + '/4 complete · Level ' + level + ' · ' + wins + '/2 consecutive passes · ' + hints[completed]
   rating.setAttribute('aria-label',description)
 }
 
-async function completeExercise() {
+async function finishAttempt() {
+  finished = true
+  $('#reveal').disabled = true
+  answer.readOnly = true
+  const id = attempt
   const word = deck[index].word
-  const previous = progress.get(word) ?? 0
-  if (previous === 4) return
-  const result = await save('/completions',{word,level})
-  if (result) {
-    progress.set(word,result.completed)
-    displayLevel()
-    $('#hint').textContent = '✓ ' + result.completed + '/4 levels complete · Press Enter to continue'
-  } else {
-    $('#hint').textContent = 'Correct! Progress unconfirmed. Practice again to retry.'
+  const {completed=0,wins=0} = progress.get(word) ?? {}
+  const passed = mistakes <= limit
+  if (passed) watcher.dataset.gesture = 'yes'
+  feedback.textContent = passed ? 'Well done!' : 'Too many mistakes. Try again.'
+  const pause = new Promise(resolve => setTimeout(resolve,1000))
+  if (passed && completed < 4) {
+    const result = await save('/completions',{word,level,wins,mistakes})
+    if (result) progress.set(word,result)
   }
+  await Promise.all([pause,streakReset])
+  if (id !== attempt) return
+  showPracticeCard(completed)
+}
+
+function showPracticeCard(previous = null) {
+  finished = true
+  $('#reveal').hidden = true
+  $('#again').hidden = false
+  displayLevel(previous)
+  reveal()
+  $('#hint').textContent = 'Press Enter to continue'
   $('#next').focus({preventScroll:true})
 }
 
@@ -88,14 +123,9 @@ function reveal(){
     $('#examples').append(row)
   }
   $('aside span').textContent=card.note
-  if(practice){
-    $('#hint').textContent='✓ Correct! Press Enter to continue'
-    $('#hint').className='success'
-    $('#next').focus({preventScroll:true})
-  }
   play(card)
 }
-function renderBoxes(row,chars,count){
+function renderBoxes(row,chars,count,error=false){
   row.replaceChildren()
   let group
   chars.forEach((char,i)=>{
@@ -107,33 +137,37 @@ function renderBoxes(row,chars,count){
       (level===2 && isSeparator(char))
     const box=element('span',char===' ' ? '␣' : showLetter ? char : '')
     if(i<count) box.className='filled'
-    if(i===count) box.className='current'
+    if(i===count) box.className=error ? 'current mistake' : 'current'
     group.append(box)
   })
 }
 function update(){
-  if(solved || !practice) return
+  if(finished || !practice) return
   const word=deck[index].word
   const {count,error,done}=check(word,answer.value)
   const chars=letters(word)
   const prefix=chars.slice(0,count)
   // Keep only accepted graphemes, including the original French accents.
   answer.value=prefix.join('')
-  if(done || count===chars.length){
-    solved=true
-    displayLevel()
-    reveal()
-    completeExercise()
-    return
+  if (error) mistakes++
+  const failed = mistakes > limit
+  if (error && mistakes === limit + 1) {
+    watcher.dataset.gesture = 'no'
+    if (progress.get(word)?.wins === 1) streakReset = resetStreak(word)
   }
+  watcher.style.setProperty('--look', (count/chars.length * 4 - 2) + 'px')
   heading.replaceChildren()
   const tiles = $('#tiles')
   tiles.hidden = level !== 2
   if(!tiles.hidden) renderBoxes(tiles,remaining(pool,prefix))
-  renderBoxes($('#boxes'),chars,count)
-  $('#feedback').textContent=error ? 'Try again.' : chars[count]===' ' ? 'Press space' : ''
+  renderBoxes($('#boxes'),chars,count,error)
+  if (done || count === chars.length) return finishAttempt()
+  feedback.textContent = failed ? 'Too many mistakes. Finish for review or try again.' :
+    error ? 'Try again.' : chars[count]===' ' ? 'Press space' : ''
 }
 function show(){
+  attempt++
+  clearPromotion()
   stop()
   $('#deck').hidden = !deck.length
   $('#message').hidden = !!deck.length
@@ -144,9 +178,11 @@ function show(){
     return
   }
   const card = deck[index]
-  solved=false
+  finished=false
   displayLevel()
-  $('#again').hidden=!practice
+  $('#again').hidden = true
+  $('#reveal').hidden = !practice
+  $('#reveal').disabled = false
   $('#counter').textContent='Card '+(index+1)+' of '+deck.length
   $('progress').max=deck.length
   $('progress').value=index+1
@@ -154,10 +190,10 @@ function show(){
   $('#meaning').textContent=card.translation
   $('#listen').onclick=()=>{
     play(card)
-    if(practice && !solved) answer.focus()
+    if(practice && !finished) answer.focus()
   }
   $('#hint').className=''
-  $('#hint').textContent=practice?'Type to reveal the answer':'Use ← and → to switch cards'
+  $('#hint').textContent=practice?'':'Use ← and → to switch cards'
   if(!practice) return reveal()
   answer.value=''
   prepareExercise()
@@ -165,6 +201,11 @@ function show(){
 
 function prepareExercise(){
   const card = deck[index]
+  answer.readOnly = false
+  streakReset = null
+  mistakes = 0
+  limit = mistakeLimit(card.word)
+  delete watcher.dataset.gesture
   pool=level===2 ? shuffle(card.word) : []
   heading.className='typing'
   $('#details').hidden=true
@@ -174,9 +215,15 @@ function prepareExercise(){
   answer.focus()
   if(level!==4) play(card)
 }
-async function save(path,data) {
+async function resetStreak(word) {
+  // Save immediately, even if the learner leaves before finishing the word.
+  const result = await save('/completions',{word,level,wins:1,mistakes},$('footer'))
+  if (result) progress.set(word,result)
+}
+
+async function save(path,data,controls=$('main')) {
   saving = true
-  $('main').inert = true
+  controls.inert = true
   try {
     const response = await fetch(path, {
       method: 'PUT',
@@ -192,14 +239,14 @@ async function save(path,data) {
     return
   } finally {
     saving = false
-    $('main').inert = false
+    controls.inert = false
   }
 }
 
 transfer.onclick = async () => {
-  if (saving || !deck.length || (practice && !solved)) return
+  if (saving || !deck.length || (practice && !finished)) return
   const card = deck[index]
-  if (progress.get(card.word) !== 4) return
+  if (progress.get(card.word)?.completed !== 4) return
   if (!await save('/archive',{word:card.word, archived:true})) return
   deck.splice(index,1)
   if (index >= deck.length) index = 0
@@ -216,7 +263,7 @@ answer.onkeydown=e=>{
   if(['Home','End'].includes(e.key)) e.preventDefault()
 }
 answer.oninput=e=>{if(!e.isComposing) update()}
-answer.oncompositionend=()=>{if(!solved) update()}
+answer.oncompositionend=()=>{if(!finished) update()}
 function openMode(isPractice) {
   practice = isPractice
   $('#home').hidden = true
@@ -229,6 +276,8 @@ function openMode(isPractice) {
 $('#startBrowse').onclick = () => openMode(false)
 $('#startPractice').onclick = () => openMode(true)
 function goHome() {
+  attempt++
+  clearPromotion()
   stop()
   $('#message').hidden = true
   $('#result').textContent = ''
@@ -239,6 +288,7 @@ function goHome() {
 }
 $('#backHome').onclick = goHome
 $('#prev').onclick=()=>move(-1)
+$('#reveal').onclick = () => showPracticeCard()
 $('#again').onclick=show
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
@@ -263,7 +313,7 @@ try{
   const response = await fetch('/decks')
   if (!response.ok) throw Error('Could not load decks')
   const decks = await response.json()
-  for (const {word, completed} of decks.progress) progress.set(word,completed)
+  for (const {word, completed, wins} of decks.progress) progress.set(word,{completed,wins})
   if(decks.working.length || decks.archive.length){
     shuffleInPlace(decks.working)
     deck = decks.working

@@ -45,3 +45,7 @@ export function remaining(pool,prefix) {
   })
   return result
 }
+
+export function mistakeLimit(word) {
+  return Math.floor(letters(word).filter(char => /\p{L}/u.test(char)).length / 7)
+}

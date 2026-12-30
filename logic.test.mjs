@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {check,letters,remaining,shuffle} from './public/logic.mjs'
+import {mistakeLimit,check,letters,remaining,shuffle} from './public/logic.mjs'
 
 test('only a complete match succeeds',()=>{
   assert.deepEqual(check('abc','axc'),{count:1,error:true,done:false})
@@ -44,4 +44,11 @@ test('simple counts original accented tiles and reports the first error',()=>{
   assert.deepEqual(result,{count:1,error:true,done:false})
   assert.deepEqual(remaining(letters(word),letters(word).slice(0,result.count)),['','é','x'])
   assert.equal(check(word,'eéx','simple').done,true)
+})
+
+test('one mistake per seven letters, excluding punctuation and spaces', () => {
+  for (const [word,limit] of [['abcdef',0],['abc-de f!',0],['abcdefé',1],
+    ['abcdefe\u0301',1],['abcdefghijklm',1],['abcdefg hijklmn',2]]) {
+    assert.equal(mistakeLimit(word),limit)
+  }
 })

@@ -40,7 +40,17 @@ The hedgehog at the top right of the text shows your progress on that card. Hove
 | Light bulb | 3 | Level 4 · Picture and translation only |
 | Graduation cap | 4 | Repeat Level 4 or archive the card. |
 
-Finish a level to reveal the full card and see the hedgehog change. The game saves progress immediately. You can correct mistakes and still complete a level. Browsing, skipping and archiving a card preserve its progress.
+### How to level up
+
+Every new card starts at Level 1. To complete a level, **pass twice in a row on that card**. A pass means typing the entire answer within the mistake allowance of one mistake per seven letters. For example, on a ten-letter card, you can make one mistake on each of the two attempts.
+
+- **First pass** — A gold star appears beside the hedgehog. You need one more pass at this level.
+- **Second consecutive pass** — The star disappears and the hedgehog changes with a burst of golden stars. You start the next level without a star. Completing Level 4 unlocks **Archive**.
+- **Too many mistakes** — The streak breaks immediately. If you had a star, it shrinks and fades away when the full card appears. You stay at the same level and need two fresh passes. You never lose a completed level.
+
+The game saves each card’s progress across sessions. You can practice other cards between passes. Browsing, skipping or choosing **Reveal Card** doesn’t earn a pass or change the streak. Leaving after exceeding the allowance won’t restore a lost star.
+
+The full card shows the previous icon for half a second before each change. With reduced motion enabled, changes appear immediately.
 
 ## Card order
 
@@ -56,14 +66,16 @@ The full card appears and the game plays the word or phrase aloud. Use the speak
 
 The goal is to recall and type the word or phrase. Speaking practice is planned for a later version.
 
-Choose **Practice again** to repeat the current card without moving through the deck. During typing, this clears your answer and restarts the same level. After a correct answer, it starts the next level you’ve earned. Once you’ve completed all four levels, it repeats Level 4.
+While typing, choose **Reveal Card** to see the full answer and hear the pronunciation. On the full card, **Practice again** replaces **Reveal Card** so you can retry the same card. After a successful attempt, it repeats the current level or starts the next one if you just earned your second consecutive pass. Once you’ve completed all four levels, it repeats Level 4.
 
 ### Rules for all levels
 
 - Every card starts with its image and translation. Your level for this card determines which other clues you get.
 - Each character has a box. The purple outline marks the next box. A correct character appears in green and the outline moves forward.
-- An incorrect character never appears. The current box stays highlighted so you can try again immediately. Backspace removes the last accepted character.
+- An incorrect character never appears. The current box turns pale red until you type the correct character or move back. Backspace removes the last accepted character.
 - Type spaces where you see ␣. Punctuation counts. Uppercase and lowercase letters match, and either a straight or curly apostrophe works.
+- You can make one mistake for every seven letters in the whole phrase. That means no mistakes for 1–6 letters, one for 7–13, two for 14–20, and so on. Accented letters count once. Spaces and punctuation don’t increase the allowance. Each incorrect entry counts, even if you correct it. Backspace itself costs nothing.
+- While you type, a gently smiling hedgehog takes the place of the level icon in the top right. The level icon returns on the full card. If you exceed the allowance, it immediately shakes its head. You can finish for review without earning credit, or select **Reveal Card**. On success, the hedgehog nods and the full card appears after one second.
 - When you finish the word or phrase, the game shows the full card as in Browse and plays its pronunciation. Press Enter to continue. You can also skip a card using the navigation buttons.
 
 ### Clues at each level

@@ -1,3 +1,4 @@
+import {mistakeLimit} from './public/logic.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -60,12 +61,39 @@ if (command === 'add' && args.length) {
     word TEXT PRIMARY KEY REFERENCES cards(word) ON DELETE CASCADE,
     completed INTEGER NOT NULL CHECK(completed BETWEEN 1 AND 4)
   )`)
-  const startProgress = db.prepare('INSERT OR IGNORE INTO card_progress VALUES (?, 1)')
-  const advance = db.prepare(`
-    UPDATE card_progress SET completed = completed + 1
-    WHERE word = ? AND completed = ?
-  `)
-  const progress = db.prepare('SELECT completed FROM card_progress WHERE word = ?')
+  // Keep the existing completed levels intact, including on older databases.
+  db.exec(`CREATE TABLE IF NOT EXISTS practice_wins (
+    word TEXT PRIMARY KEY REFERENCES cards(word) ON DELETE CASCADE,
+    wins INTEGER NOT NULL CHECK(wins BETWEEN 1 AND 2)
+  );
+  CREATE TEMP VIEW progress AS
+    SELECT word, coalesce(completed,0) AS completed, min(coalesce(wins,0),1) AS wins
+    FROM cards LEFT JOIN card_progress USING(word) LEFT JOIN practice_wins USING(word)`)
+  const progress = db.prepare('SELECT completed, wins FROM progress WHERE word = ?')
+  const recordWin = db.prepare('INSERT OR REPLACE INTO practice_wins VALUES (?, ?)')
+  const clearWins = db.prepare('DELETE FROM practice_wins WHERE word = ?')
+  const advance = db.prepare('INSERT OR REPLACE INTO card_progress VALUES (?, ?)')
+
+  function recordAttempt(word,level,wins,passed) {
+    db.exec('BEGIN IMMEDIATE')
+    try {
+      const current = progress.get(word)
+      // Only credit the exact step shown when this exercise started.
+      if (level === current.completed + 1 && wins === current.wins) {
+        if (!passed) clearWins.run(word)
+        else if (wins === 1) {
+          advance.run(word,level)
+          clearWins.run(word)
+        } else recordWin.run(word,1)
+      }
+      const result = progress.get(word)
+      db.exec('COMMIT')
+      return result
+    } catch (error) {
+      db.exec('ROLLBACK')
+      throw error
+    }
+  }
 
   async function saveProgress(req,res) {
     if (req.method !== 'PUT') return res.writeHead(405).end()
@@ -80,18 +108,22 @@ if (command === 'add' && args.length) {
         body += chunk
         if (body.length > 65536) return res.writeHead(413).end()
       }
-      const {word, archived, level} = JSON.parse(body)
+      const {word, archived, level, wins, mistakes} = JSON.parse(body)
       if (!valid(word)) return res.writeHead(400).end()
       if (!exists.get(word)) return res.writeHead(404).end()
       if (req.url === '/completions') {
         if (!Number.isInteger(level) || level < 1 || level > 4) return res.writeHead(400).end()
-        // A retry or a second tab finishing the same exercise earns no extra credit.
-        if (level === 1) startProgress.run(word)
-        else advance.run(word, level - 1)
-        const completed = progress.get(word)?.completed ?? 0
-        if (completed < level) return res.writeHead(409).end()
+        if (!Number.isInteger(wins) || wins < 0 || wins > 1 ||
+            !Number.isInteger(mistakes) || mistakes < 0) {
+          return res.writeHead(400).end()
+        }
+        const passed = mistakes <= mistakeLimit(word)
+        const result = recordAttempt(word,level,wins,passed)
+        if (result.completed < level-1 || (passed && result.completed === level-1 && result.wins <= wins)) {
+          return res.writeHead(409).end()
+        }
         res.setHeader('Content-Type','application/json')
-        return res.end(JSON.stringify({completed}))
+        return res.end(JSON.stringify(result))
       } else {
         if (typeof archived !== 'boolean') return res.writeHead(400).end()
         if (archived && progress.get(word)?.completed !== 4) {
@@ -122,7 +154,7 @@ if (command === 'add' && args.length) {
         deck.push(JSON.parse(row.content))
       }
       if (req.url === '/cards') return res.end(JSON.stringify(decks.working))
-      decks.progress = db.prepare('SELECT word, completed FROM card_progress').all()
+      decks.progress = db.prepare('SELECT * FROM progress WHERE completed > 0 OR wins > 0').all()
       return res.end(JSON.stringify(decks))
     }
     if (!Object.hasOwn(files,req.url)) return res.writeHead(404).end()

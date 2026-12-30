@@ -50,8 +50,36 @@
 <img alt="Vocabulary illustration">
 <div class="content">
 <div class="actions">
+<svg class="star-burst" viewBox="0 0 70 84" aria-hidden="true">
+<defs><path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z" /></defs>
+<use href="#spark" transform="translate(4 12) rotate(-12)"/>
+<use href="#spark" transform="translate(36 -3) scale(.65)"/>
+<use href="#spark" transform="translate(68 9) rotate(12)"/>
+<use href="#spark" transform="translate(71 49) scale(.7)"/>
+<use href="#spark" transform="translate(59 77) rotate(10)"/>
+<use href="#spark" transform="translate(9 77) scale(.75)"/>
+<use href="#spark" transform="translate(-2 39) scale(.8)"/>
+</svg>
+<svg id="watcher" viewBox="0 0 100 90" aria-hidden="true">
+<g class="head">
+<path fill="#985038" d="M10 69 3 55l7-1-6-16 9 1-2-16 12 4 2-17 11 8 8-15 8 12 12-11 3 15 14-6-1 15 13-1-5 15 9 1-6 14 6 3-10 14Q46 100 10 69Z"/>
+<path fill="#ffc7a6" d="M19 48C-3 27 33 18 32 40M81 48C103 27 67 18 68 40"/>
+<g class="face">
+<path fill="#ffdfb6" d="M50 39C26 12 5 48 16 67 27 87 73 87 84 67 95 48 74 12 50 39Z"/>
+<path stroke="#f59b83" stroke-width="6" d="M23 61h6m42 0h6"/>
+<g class="eyes" fill="white"><circle cx="34" cy="50" r="8"/><circle cx="66" cy="50" r="8"/>
+<g class="gaze" fill="currentColor" stroke="none"><circle cx="34" cy="52" r="5"/><circle cx="66" cy="52" r="5"/>
+<path stroke="white" d="M33 50h.5m31.5 0h.5"/></g></g>
+<path fill="currentColor" d="M45 58Q50 55 55 58Q50 67 45 58Z"/>
+<path d="M43 66Q50 72 57 66"/>
+</g></g>
+<path fill="#ffdfb6" d="M19 81q-4-16 10-12 10 3 7 12Z M64 81q-3-9 7-12 14-4 10 12Z"/>
+</svg>
 <div id="rating" role="img" tabindex="0">
 <svg aria-hidden="true"><image href="/progress.png" width="2172" height="724"/></svg>
+<svg class="pass-star" viewBox="0 0 28 28" aria-hidden="true">
+<path d="M14 3 17.4 10 25 11 19.5 16.4 20.8 24 14 20.4 7.2 24 8.5 16.4 3 11 10.6 10Z"/>
+</svg>
 </div>
 </div>
 <div class="summary">
@@ -59,11 +87,10 @@
 <div id="meaning"></div>
 </div>
 <div id="exercise" hidden>
-<label for="answer">Type the French phrase</label>
 <div class="entry">
 <div id="tiles" class="box-row" lang="fr" hidden></div>
 <div id="boxes" class="box-row" lang="fr" aria-hidden="true"></div>
-<input id="answer" lang="fr" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off"></div>
+<input id="answer" aria-label="Type the French phrase" lang="fr" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off"></div>
 <div id="feedback" role="status"></div>
 </div>
 <div id="details"><h2>Examples</h2><div id="examples"></div>
@@ -79,7 +106,8 @@
 <div class="hints"><span id="hint"></span><span id="archiveHint">Delete for archive</span><span>Esc for Home</span></div>
 <div class="forward">
 <button id="transfer" hidden aria-keyshortcuts="Delete"><svg aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Archive</button>
-<button id="again" hidden aria-label="Practice again"><svg aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Practice again</span></button>
+<button id="reveal" class="practice-action" hidden><svg aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Reveal Card</span></button>
+<button id="again" class="practice-action" hidden aria-label="Practice again"><svg aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Practice again</span></button>
 <button id="next" aria-label="Next card"><span>Next card</span><svg><use href="#arrow"/></svg></button>
 </div></footer>
 <p id="notice" role="status"></p>
