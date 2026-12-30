@@ -4,16 +4,40 @@ The Node.js server and the command-line tools share a local SQLite database. See
 
 ## Run locally
 
-Clone [tomik/hello-hedgehog](https://github.com/tomik/hello-hedgehog) if you need a new checkout.
+### First time playing
+
+Install [Node.js 24](https://nodejs.org/en/download) and use a modern browser. No npm install or separate SQLite installation is needed.
+
+1. If you received the **Hello Hedgehog demo ZIP**, extract it completely. The demo includes a starter deck. If you downloaded the source from GitHub instead, follow [Get the source and a deck](#get-the-source-and-a-deck) below first.
+2. Open Terminal or PowerShell in the extracted folder containing `cards.mjs`. Run these commands. The first should print a version beginning with `v24.`.
+
+   ```sh
+   node --version
+   node cards.mjs serve
+   ```
+
+3. Leave the terminal running and open [Hello Hedgehog](http://127.0.0.1:3000/) in your browser. Choose **Browse** or **Practice**. See [How to play](game.md) for the controls and leveling rules.
+4. Press Ctrl+C in the terminal to stop. To play again, run `node cards.mjs serve` in the same folder. Your progress stays in `data/cards.sqlite`.
+
+### Get the source and a deck
+
+For the version with two consecutive passes and animated hedgehogs, use the [practice branch](https://github.com/tomik/hello-hedgehog/tree/feature/practice-streaks). Choose **Code → Download ZIP** and extract it, or use Git.
 
 ```sh
-git clone https://github.com/tomik/hello-hedgehog.git
+git clone --branch feature/practice-streaks https://github.com/tomik/hello-hedgehog.git
 cd hello-hedgehog
 ```
 
-Use Node.js 24 from the repository root. No package installation is needed. Run `node cards.mjs serve` and open [the game](http://127.0.0.1:3000). Stop it with Ctrl+C. Set PORT to use another port. A fresh clone starts empty because all card content is private.
+GitHub contains the game code only. Before starting a fresh copy, create a folder named `data` beside `cards.mjs` and place a separately supplied `cards.sqlite` inside it. You can also [import your own cards](#add-cards). A database includes progress, so use a separate demo copy for testing. Keep any existing database safe before replacing it.
 
-On a Mac with the ChatGPT desktop app, if node is missing from your terminal, you can use `"/Applications/ChatGPT.app/Contents/Resources/node" cards.mjs serve` when that executable is installed.
+### Troubleshooting
+
+- **No cards yet** — Stop the server and check that `data/cards.sqlite` contains a prepared deck. A first run without a deck creates an empty database. Queuing phrases alone does not make playable cards.
+- **Command not found** — Reopen the terminal after installing Node.js. If the error mentions `cards.mjs`, check that the terminal is in the folder containing that file.
+- **Port already in use** — On macOS or Linux run `PORT=3001 node cards.mjs serve`. In PowerShell run `$env:PORT=3001; node cards.mjs serve`. Open [port 3001](http://127.0.0.1:3001/).
+- **No sound** — Click the speaker button. The demo uses browser speech synthesis, so check that a French voice is available on your device.
+
+## Server and decks
 
 The server binds to `127.0.0.1` and serves the browser app at `/`. The browser loads `GET /decks` on page load. It returns `working` and `archive` arrays of complete cards in database row order, including their media. `GET /cards` returns the working array alone.
 
