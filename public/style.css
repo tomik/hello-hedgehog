@@ -237,3 +237,85 @@ article:has(#exercise[hidden]) #watcher{display:none}
   from{opacity:1;transform:none}
   to{opacity:0;transform:translateY(4px) scale(.25) rotate(20deg)}
 }
+
+#startCircle{color:#994e11;grid-column:1/-1}
+#startCircle svg:first-child{background:#fff0d6}
+main:has(#circle:not([hidden])){margin:18px auto}
+#circle{text-align:center;max-width:920px;margin:auto}
+.circleBar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#score{background:#ebe7ff;color:#5141ba;padding:8px 16px;border-radius:22px}
+#question{font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;margin:0}
+#instruction{margin:4px 0 0;color:#62647d}
+/* The three button centres lie on the circumference, at 9, 3 and 6 o’clock. */
+#board{position:relative;width:min(67vw,520px);aspect-ratio:1;margin:30px auto 62px}
+#board .option{position:absolute;width:43%;top:50%;left:0;translate:-50% -50%;transform:none}
+#board .option:nth-of-type(2){left:100%}
+#board .option:last-of-type{left:50%;top:100%;width:52%}
+.ring{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(white,#e4deff);border:2px solid #c8bff9;box-shadow:inset 0 0 0 8px #f4f1ff}
+.ring figure{margin:0;width:216px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #27235520,0 1px 4px #27235512}
+.ring img{display:block;width:100%;height:238px;object-fit:cover}
+.ring figcaption{margin:0 10px;display:grid;align-content:center;min-height:62px;font-weight:700;line-height:1.12;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere}
+#replay{position:absolute;top:-18px;border-radius:50%;width:48px;height:48px;color:white;background:var(--accent);border:3px solid white;padding:0}
+#replay:hover{background:#4533b9}
+.option{justify-content:start;padding:15px;min-height:72px;font-size:17px;border-radius:18px;box-shadow:0 5px 16px #2c256412;border:2px solid #e6e2fc}
+.option span{flex:1;overflow-wrap:anywhere;text-wrap:balance}
+.option b{flex:none;display:grid;place-items:center;background:#efecff;color:var(--accent);width:32px;height:32px;border-radius:10px}
+.option:enabled:hover{border-color:var(--accent)}
+.option:disabled{pointer-events:none}
+.option.right{background:#e2faef;border-color:#1a9466;color:#105e42}
+/* Hidden fronts keep each button the same size throughout the reveal. */
+.option.face-down{background:#eeeaff;border-color:#d6cef8}
+.option.face-down :is(b,span){visibility:hidden}
+.option.face-down .mascot{position:absolute;inset:0;margin:auto;width:80px;height:85%;max-width:90%}
+@media(prefers-reduced-motion:no-preference){
+  .option.face-down{animation:turnOver .24s ease-out}
+  @keyframes turnOver{from{rotate:y 85deg}to{rotate:y 0deg}}
+}
+.option.wrong{background:#fff0ee;border-color:#df746d;color:#a03130}
+.option:is(.right,.wrong) b{color:inherit;background:white}
+#resolution{min-height:48px;justify-content:space-between;font-weight:600}
+@media(max-width:760px){
+  #question{margin-top:12px}
+  .ring figure{width:41%}
+  .ring img{height:auto;aspect-ratio:480/530}
+  #board .option{padding:8px;gap:4px;font-size:clamp(13px,2.4vw,16px);min-height:56px}
+  .option b{width:24px;height:24px}
+}
+@media(max-width:560px){
+  #board{margin:68px auto 78px}
+  #board .option{flex-direction:column;line-height:1.15;width:43%;padding:6px}
+  #board .option:last-of-type{width:82%;flex-direction:row}
+  .ring figcaption{margin:0 4px;min-height:48px}
+  .ring img{height:25vw}
+  #replay{width:40px;height:40px}
+}
+@media(min-width:920px) and (max-height:850px){
+  main:has(#circle:not([hidden])){margin-top:10px}
+  #question{margin-top:-42px}
+  #board{margin-bottom:52px}
+}
+#circleNext{background:var(--accent);border:0;color:white}
+#circleNext:enabled:hover{background:#4533b9}
+#circleNext kbd{font:inherit;font-size:12px;border:1px solid #ffffff80;border-radius:5px;padding:2px 6px}
+#circleNext:disabled{background:#e8e5f7;color:#726b94;cursor:default;transform:none}
+@media(max-width:400px){#circleNext,#circleHome{padding:10px;gap:6px}}
+
+#circleResults{max-width:760px;margin:20px auto}
+#summary{font-weight:600}
+#playAgain{background:var(--accent);color:white;flex:none}
+#review{list-style:none;padding:0;text-align:left;display:grid;gap:10px}
+#review li{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:16px;background:white;border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+#review img{width:58px;height:64px;object-fit:cover;border-radius:10px}
+#review b{font-size:18px}
+#review div{overflow-wrap:anywhere}
+#review span{font-size:14px;font-weight:600;color:var(--green)}
+#review .miss{border-color:#f0cbc8}
+#review .miss span,#review small{color:#a03130}
+@media(max-width:560px){
+  #review li{grid-template-columns:46px 1fr;gap:3px 12px;padding:12px}
+  #review img{width:46px;height:51px;grid-row:1/3}
+  #review span{grid-row:1;grid-column:2}
+  #summary{font-size:14px}
+  #playAgain{padding:10px}
+}

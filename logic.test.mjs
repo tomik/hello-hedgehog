@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mistakeLimit,check,letters,remaining,shuffle} from './public/logic.mjs'
+import {translationRound,translationOptions,mistakeLimit,check,letters,remaining,shuffle} from './public/logic.mjs'
 
 test('only a complete match succeeds',()=>{
   assert.deepEqual(check('abc','axc'),{count:1,error:true,done:false})
@@ -51,4 +51,34 @@ test('one mistake per seven letters, excluding punctuation and spaces', () => {
     ['abcdefe\u0301',1],['abcdefghijklm',1],['abcdefg hijklmn',2]]) {
     assert.equal(mistakeLimit(word),limit)
   }
+})
+
+test('translation circle prefers same-kind options and leaves the working order intact',()=>{
+  const deck = ['le A','la B','C','D E F','G H','I J'].map((word,i)=>({
+    word,translation:'meaning '+i,note:i===2?'C is feminine.':''
+  }))
+  const original = deck.slice()
+  for (const group of [deck.slice(0,3),deck.slice(3)]) {
+    for (const card of group) assert.deepEqual(new Set(translationOptions(card,deck)),new Set(group))
+  }
+  assert.deepEqual(deck,original)
+})
+
+test('translation circle excludes duplicate senses and handles small decks',()=>{
+  const [a,b,c,d,e] = ['The A','a / b','C / D','c','d'].map((translation,i)=>({word:String(i),translation}))
+  assert.deepEqual(translationOptions(a,[a,b,c]),[])
+  assert.deepEqual(translationOptions(a,[]),[])
+  assert.deepEqual(new Set(translationOptions(a,[a,b,c,d,e])),new Set([a,d,e]))
+})
+
+test('circle rounds use at most twelve distinct playable prompts without changing the deck',()=>{
+  const deck = Array.from({length:18},(_,i)=>({word:String(i),translation:'meaning '+i}))
+  const original = deck.slice()
+  for (const size of [0,2,3,8,12,18]) {
+    const round = translationRound(deck.slice(0,size))
+    assert.equal(round.length,size<3 ? 0 : Math.min(size,12))
+    assert.equal(new Set(round.map(q=>q.card)).size,round.length)
+    for (const {card,choices} of round) assert.ok(choices.includes(card))
+  }
+  assert.deepEqual(deck,original)
 })

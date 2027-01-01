@@ -93,3 +93,7 @@ The server creates the SQLite `archive` table on startup. It stores the keys of 
 SQLite stores pending phrases, completed cards and copies of their media in data/cards.sqlite. Set CARDS_DIR to select a different database directory for all commands. Keep personal source media and imports under data/ or outside Git. Stop the server before copying the database for backup. GitHub does not back up this data.
 
 The `cards` table stores a pending phrase with a null `content` value. On import, the CLI reads the media files and embeds them as data URLs in the card JSON stored in `content`. The database is self-contained after import.
+
+## Translation Circle
+
+The browser builds each question from the working array already loaded by the app. It estimates grammatical categories from the French spelling, English translation and usage note. When there are too few similar options, it widens the pool. It checks normalized English alternatives separated by slashes or semicolons for overlap. This cannot identify all synonyms. Scores stay in memory and require no new storage.

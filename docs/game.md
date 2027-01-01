@@ -30,7 +30,7 @@ The game remembers which deck each card belongs to across sessions. New vocabula
 
 ## How well do you know each card?
 
-The hedgehog at the top right of the text shows your progress on that card. Hover over it or focus it with the keyboard to see how many levels you’ve completed and which clues you’ll get next.
+The hedgehog at the bottom right of the text shows your progress on that card. Hover over it or focus it with the keyboard to see how many levels you’ve completed and which clues you’ll get next.
 
 | Hedgehog | Levels complete | Next practice |
 | --- | --- | --- |
@@ -91,3 +91,11 @@ While typing, choose **Reveal Card** to see the full answer and hear the pronunc
 ### Accents
 
 At every level, you can type the accented letter or its plain equivalent. For example, typing **e** for **é** fills the box with **é**. A different accent, such as **è**, still counts as a mistake. The answer and shuffled letters always show the original French spelling.
+
+## 3. Translation Circle
+
+Choose **Translation Circle** on Home. Listen to the mini card and choose its English meaning by clicking, tapping or pressing **←** for left, **→** for right, or **↓** for bottom. The speaker replays the French. Each answer counts once. The correct translation stays visible in green with a check. A wrong guess stays visible in pink with a cross. Only unselected incorrect choices turn over to show hedgehogs. The French pronunciation repeats immediately after every answer. The answer stays on screen until you select **Next card** at the bottom right or press **→**. Replay the pronunciation as often as you like.
+
+The game shuffles the working deck separately and tries to offer similar kinds of words or phrases. You need at least three distinct translations. Home or Escape ends the session. Your score resets when you start a new game. Playing leaves your typing levels, stars and Browse position unchanged.
+
+Each round includes up to 12 different playable cards. After the last answer, choose **See results** or press **→**. The overview lists each picture, French prompt and correct translation in round order. For mistakes it also shows the translation you chose. **Play again** starts a fresh shuffled round.

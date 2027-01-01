@@ -1,4 +1,4 @@
-import {mistakeLimit,letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
+import {translationRound,mistakeLimit,letters,check,remaining,shuffle,shuffleInPlace,isSeparator} from './logic.mjs'
 const $ = selector=>document.querySelector(selector)
 const answer = $('#answer'), heading = $('.heading h1')
 const transfer = $('#transfer')
@@ -86,6 +86,7 @@ function play(item){
   }
   if(item.audio){
     audio=new Audio(item.audio)
+    audio.onerror = fail
     audio.play().catch(fail)
   } else if(window.speechSynthesis){
     const speech=new SpeechSynthesisUtterance(item.fr ?? item.word)
@@ -320,9 +321,154 @@ try{
     $('#message').hidden = true
     $('#startBrowse').disabled = false
     $('#startPractice').disabled = false
+    $("#startCircle").disabled = false
   } else $('#message').textContent='No cards yet. Import a deck with node cards.mjs import data/deck.json and reload. See docs/technical.md.'
 }catch(error){
   $('#message').hidden=false
   $('#message').textContent='Could not load cards. Check the local server and reload.'
   console.error(error)
 }
+
+const options = [...document.querySelectorAll('.option')]
+const circle = $('#circle')
+let round, current, choices, correct, answered
+
+function fitCaption() {
+  const caption = $('#circle figcaption span')
+  const sizes = caption.clientWidth < 140 ? [[1,17,16],[2,15,14],[3,13,12]] : [[1,23,21],[2,20,18],[3,16,14]]
+  for (const [lines,max,min] of sizes) {
+    for (let size=max; size>=min; size--) {
+      caption.style.fontSize = size+'px'
+      const height = parseFloat(getComputedStyle(caption).lineHeight)
+      if (caption.scrollHeight <= Math.ceil(height*lines) &&
+          caption.scrollWidth <= caption.clientWidth) return
+    }
+  }
+}
+
+new ResizeObserver(() => {
+  if (!circle.hidden) fitCaption()
+}).observe($('#board'))
+
+const circleNext = $('#circleNext')
+function nextQuestion() {
+  stop()
+  circleNext.disabled = true
+  $('#instruction').textContent = 'Click an answer or use ← → ↓.'
+  $('#verdict').textContent = ''
+  if (answered === round.length) return showResults()
+  current = round[answered].card
+  choices = round[answered].choices
+  $('#score').textContent = 'Card '+(answered+1)+' of '+round.length
+  $('#circleNext span').textContent = answered+1 === round.length ? 'See results' : 'Next card'
+  $('#circle img').src = current.image
+  $('#circle figcaption span').textContent = current.word
+  fitCaption()
+  options.forEach((button,i)=>{
+    button.disabled = false
+    button.className = 'option'
+    button.removeAttribute('aria-hidden')
+    button.replaceChildren(element('b',['←','→','↓'][i]),element('span',choices[i].translation))
+  })
+  $('#replay').focus({preventScroll:true})
+  play(current)
+}
+
+function choose(i) {
+  if (!choices.length || !circleNext.disabled) return
+  const won = choices[i] === current
+  round[answered].selected = choices[i]
+  answered++
+  if (won) correct++
+  $('#score').textContent = correct+' correct · '+answered+'/'+round.length
+  options.forEach((button,n)=>{
+    button.disabled = true
+    if (choices[n] === current) {
+      button.classList.add('right')
+      button.querySelector('b').textContent = '✓'
+    } else if (n === i) {
+      button.classList.add('wrong')
+      button.querySelector('b').textContent = '×'
+    } else {
+      button.classList.add('face-down')
+      button.setAttribute('aria-hidden','true')
+      button.append($('#home .mascot').cloneNode(true))
+    }
+  })
+  $('#verdict').textContent = won ? 'Correct!' : 'Incorrect.'
+  circleNext.disabled = false
+  $('#instruction').textContent = 'Press → or click '+$('#circleNext span').textContent+'.'
+  play(current)
+}
+
+circleNext.onclick = nextQuestion
+function showResults() {
+  $('#circlePlay').hidden = true
+  $('#circleResults').hidden = false
+  $('#question').textContent = 'Round complete'
+  $('#score').textContent = correct+' / '+round.length+' correct'
+  $('#summary').textContent = correct+' correct · '+(round.length-correct)+' incorrect'
+  const review = $('#review')
+  review.replaceChildren()
+  for (const {card,selected} of round) {
+    const won = card === selected
+    const row = element('li','')
+    const image = element('img','')
+    image.alt = ''
+    image.src = card.image
+    const text = element('div','')
+    const word = element('b',card.word)
+    word.lang = 'fr'
+    text.append(word,element('div',card.translation))
+    if (!won) text.append(element('small','Your answer: '+selected.translation))
+    row.className = won ? 'hit' : 'miss'
+    row.append(image,text,element('span',won ? '✓ Correct' : '× Incorrect'))
+    review.append(row)
+  }
+  $('#playAgain').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+
+function startRound() {
+  $('#home').hidden = true
+  circle.hidden = false
+  $('#circlePlay').hidden = false
+  $('#circleResults').hidden = true
+  $('#question').textContent = 'Which translation matches?'
+  correct = answered = 0
+  round = translationRound(deck)
+  $('#board').hidden = $('#resolution').hidden = !round.length
+  if (round.length) nextQuestion()
+  else {
+    $('#score').textContent = '0 cards'
+    $('#instruction').textContent = 'You need three distinct translations in your working deck.'
+    $('#circleHome').focus()
+  }
+  window.scrollTo(0,0)
+}
+$('#startCircle').onclick = startRound
+$('#playAgain').onclick = startRound
+$('#circleHome').onclick = ()=>{
+  stop()
+  circle.hidden = true
+  $('#home').hidden = false
+  $('#startCircle').focus()
+}
+$('#replay').onclick = ()=>play(current)
+options.forEach((button,i)=>button.onclick = ()=>choose(i))
+document.addEventListener('keydown',e=>{
+  if (circle.hidden || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return
+  if (e.key === 'Escape') return $('#circleHome').click()
+  if (!round.length || $('#circlePlay').hidden) return
+  if (!circleNext.disabled) {
+    if (e.key !== 'ArrowRight') return
+    e.preventDefault()
+    if (!e.repeat) circleNext.click()
+    return
+  }
+  const index = options.findIndex(button=>button.getAttribute('aria-keyshortcuts') === e.key)
+  if (index !== -1) {
+    e.preventDefault()
+    if (!e.repeat) choose(index)
+  }
+})

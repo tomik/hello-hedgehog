@@ -39,6 +39,9 @@
 <button id="startPractice" disabled><svg><use href="#practiceIcon"/></svg>
 <span><strong>Practice</strong>Type French words and phrases to advance through four levels.</span>
 <svg><use href="#arrow"/></svg></button>
+<button id="startCircle" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>
+<span><strong>Translation Circle</strong>Listen to a French card and pick its English meaning.</span>
+<svg><use href="#arrow"/></svg></button>
 </div>
 </section>
 <section id="lesson" hidden>
@@ -110,7 +113,29 @@
 <button id="again" class="practice-action" hidden aria-label="Practice again"><svg aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Practice again</span></button>
 <button id="next" aria-label="Next card"><span>Next card</span><svg><use href="#arrow"/></svg></button>
 </div></footer>
-<p id="notice" role="status"></p>
 </section>
+<section id="circle" hidden aria-labelledby="question">
+<div class="circleBar"><button id="circleHome">← Home</button><strong id="score"></strong></div>
+<h1 id="question">Which translation matches?</h1>
+<div id="circlePlay">
+<p id="instruction">Click an answer or use ← → ↓.</p>
+<div id="board">
+<div class="ring">
+<figure><img alt=""><figcaption lang="fr"><span></span></figcaption></figure>
+<button id="replay" aria-label="Replay French pronunciation"><svg><use href="#sound"/></svg></button>
+</div>
+<button class="option" aria-keyshortcuts="ArrowLeft"></button>
+<button class="option" aria-keyshortcuts="ArrowRight"></button>
+<button class="option" aria-keyshortcuts="ArrowDown"></button>
+</div>
+<div class="circleBar" id="resolution"><span role="status" id="verdict"></span><button id="circleNext" disabled aria-keyshortcuts="ArrowRight"><span>Next card</span> <kbd>→</kbd></button>
+</div>
+</div>
+<div id="circleResults" hidden>
+<div class="circleBar"><p id="summary"></p><button id="playAgain">Play again</button></div>
+<ol id="review"></ol>
+</div>
+</section>
+<p id="notice" role="status"></p>
 <p id="message" role="status">Loading cards…</p>
 </main></html>
